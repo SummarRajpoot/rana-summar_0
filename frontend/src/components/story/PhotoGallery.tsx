@@ -114,8 +114,8 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
     <div className={`mt-5 w-full ${className}`}>
       {/* Small Header Tag */}
       <div className="flex items-center gap-2 mb-3">
-        <Camera className="w-3.5 h-3.5 text-accent" />
-        <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-accent/90">
+        <Camera className="w-3.5 h-3.5 text-[#7FA6D4]" />
+        <span className="text-[11px] font-heading font-semibold uppercase tracking-wider text-[#7FA6D4]">
           Photos ({validPhotos.length})
         </span>
       </div>
@@ -134,10 +134,10 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
             type="button"
             onClick={() => handleOpen(idx)}
             aria-label={`View photo: ${photo.caption || photo.alt}`}
-            className="group relative flex flex-col rounded-2xl overflow-hidden border border-white/10 hover:border-accent/60 bg-gradient-to-b from-[#16120b] to-[#0e0c08] shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300 hover:shadow-[0_15px_40px_rgba(201,162,39,0.18)] hover:scale-[1.01] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="group relative flex flex-col rounded-2xl overflow-hidden surface-card glass-card-interactive cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5C8F0]"
           >
             {/* Image Box */}
-            <div className="relative w-full aspect-[4/5] overflow-hidden bg-black/60 flex items-center justify-center">
+            <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#040B14]/75 flex items-center justify-center">
               {/* Subtle Ambient Blurred Backdrop */}
               <Image
                 src={photo.src}
@@ -163,15 +163,15 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
               </div>
 
               {/* Zoom Icon in Top-Right on Hover */}
-              <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-white/80 group-hover:text-accent flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 shadow-md">
+              <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-lg bg-[#040B14]/80 backdrop-blur-md border border-[rgba(154,194,240,0.22)] text-[#CBD8E8] group-hover:text-[#CBE2FC] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 shadow-md">
                 <ZoomIn className="w-3.5 h-3.5" />
               </div>
             </div>
 
             {/* Clean Caption Bar Under Image */}
             {photo.caption && (
-              <div className="w-full px-3.5 py-2.5 bg-[#120f0a] border-t border-white/10 flex items-center justify-center">
-                <p className="text-xs font-body text-white/85 text-center leading-relaxed line-clamp-2">
+              <div className="w-full px-3.5 py-2.5 bg-[#071221]/90 border-t border-[rgba(165,200,240,0.12)] flex items-center justify-center">
+                <p className="text-xs font-body text-[#CBD8E8] text-center leading-relaxed line-clamp-2">
                   {photo.caption}
                 </p>
               </div>
@@ -184,7 +184,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
       <AnimatePresence>
         {activePhoto && selectedIndex !== null && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#040B14]/90 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="photo-modal-title"
@@ -201,17 +201,17 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
               exit={
                 prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }
               }
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[92vh] rounded-3xl bg-gradient-to-br from-[#141414]/98 via-[#181818]/95 to-[#101010]/98 border border-accent/40 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
+              className="relative w-full max-w-3xl max-h-[92vh] rounded-3xl bg-[#071221]/95 backdrop-blur-xl border border-[rgba(154,194,240,0.25)] shadow-[0_25px_70px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(214,233,255,0.09)] flex flex-col overflow-hidden"
             >
               {/* Header Bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.02]">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[rgba(165,200,240,0.12)] bg-[#0B182B]/60">
                 <div className="flex items-center gap-2.5">
-                  <Camera className="w-4 h-4 text-accent" />
+                  <Camera className="w-4 h-4 text-[#A5C8F0]" />
                   <span
                     id="photo-modal-title"
-                    className="text-xs sm:text-sm font-heading font-bold text-white tracking-wide"
+                    className="text-xs sm:text-sm font-heading font-semibold text-[#F8FAFC] tracking-wide"
                   >
                     Photo {selectedIndex + 1} of {validPhotos.length}
                   </span>
@@ -224,7 +224,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
                         type="button"
                         onClick={handlePrev}
                         aria-label="Previous photo"
-                        className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:text-white hover:border-accent hover:bg-accent/10 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 rounded-lg bg-white/[0.06] border border-[#A5C8F0]/25 text-[#CBD8E8] hover:text-[#F8FAFC] hover:border-[#A5C8F0]/50 hover:bg-white/[0.11] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -232,7 +232,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
                         type="button"
                         onClick={handleNext}
                         aria-label="Next photo"
-                        className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:text-white hover:border-accent hover:bg-accent/10 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 rounded-lg bg-white/[0.06] border border-[#A5C8F0]/25 text-[#CBD8E8] hover:text-[#F8FAFC] hover:border-[#A5C8F0]/50 hover:bg-white/[0.11] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -243,7 +243,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
                     type="button"
                     onClick={handleClose}
                     aria-label="Close photo view"
-                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:text-white hover:border-red-400 hover:bg-red-500/10 flex items-center justify-center transition-colors cursor-pointer ml-1"
+                    className="w-8 h-8 rounded-lg bg-white/[0.06] border border-[#A5C8F0]/25 text-[#CBD8E8] hover:text-[#F8FAFC] hover:border-red-400/70 hover:bg-red-500/15 flex items-center justify-center transition-colors cursor-pointer ml-1"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -251,7 +251,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
               </div>
 
               {/* Main Photo View Area */}
-              <div className="relative flex-1 min-h-[260px] sm:min-h-[420px] max-h-[64vh] bg-black/80 flex items-center justify-center p-4 overflow-hidden">
+              <div className="relative flex-1 min-h-[260px] sm:min-h-[420px] max-h-[64vh] bg-[#040B14]/85 flex items-center justify-center p-4 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePhoto.src}
@@ -292,7 +292,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
                         handlePrev();
                       }}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:border-accent hover:bg-accent/20 flex items-center justify-center transition-all cursor-pointer shadow-lg"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#071221]/85 backdrop-blur-md border border-[#A5C8F0]/30 text-[#CBD8E8] hover:text-[#F8FAFC] hover:border-[#A5C8F0]/60 hover:bg-[#173E73]/60 flex items-center justify-center transition-all cursor-pointer shadow-lg"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
@@ -303,7 +303,7 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
                         handleNext();
                       }}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:border-accent hover:bg-accent/20 flex items-center justify-center transition-all cursor-pointer shadow-lg"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#071221]/85 backdrop-blur-md border border-[#A5C8F0]/30 text-[#CBD8E8] hover:text-[#F8FAFC] hover:border-[#A5C8F0]/60 hover:bg-[#173E73]/60 flex items-center justify-center transition-all cursor-pointer shadow-lg"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
@@ -313,8 +313,8 @@ export function PhotoGallery({ photos, className = "" }: PhotoGalleryProps) {
 
               {/* Caption Footer */}
               {activePhoto.caption && (
-                <div className="p-4 sm:p-5 bg-white/[0.02] border-t border-white/10 text-center">
-                  <p className="text-xs sm:text-sm text-white/85 font-body leading-relaxed max-w-xl mx-auto">
+                <div className="p-4 sm:p-5 bg-[#0B182B]/60 border-t border-[rgba(165,200,240,0.12)] text-center">
+                  <p className="text-xs sm:text-sm text-[#CBD8E8] font-body leading-relaxed max-w-xl mx-auto">
                     {activePhoto.caption}
                   </p>
                 </div>

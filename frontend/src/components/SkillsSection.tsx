@@ -1,5 +1,7 @@
 "use client";
 
+import CyberGrid3D from "@/components/three-d/CyberGrid3D";
+
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
@@ -10,9 +12,19 @@ import {
   Cloud,
   Mic,
   Workflow,
-  CheckCircle2,
   type LucideIcon,
 } from "lucide-react";
+import { BrandIcon } from "@/components/icons/BrandIcon";
+
+const CATEGORY_ICON_COLORS: Record<string, string> = {
+  "AI / ML & Agents": "#C084FC",
+  Programming: "#38BDF8",
+  "Frameworks & Tools": "#22D3EE",
+  Databases: "#34D399",
+  "Cloud & DevOps": "#A5C8F0",
+  "Voice & Speech AI": "#F472B6",
+  "Automation & Data": "#FBBF24",
+};
 
 export interface TechCategory {
   category: string;
@@ -134,11 +146,7 @@ function ProgressBar({
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
-    if (prefersReducedMotion) {
-      setDisplayValue(value);
-      return;
-    }
+    if (!isInView || prefersReducedMotion) return;
 
     let startTime: number | null = null;
     let animationFrameId: number;
@@ -159,31 +167,33 @@ function ProgressBar({
     return () => cancelAnimationFrame(animationFrameId);
   }, [isInView, value, prefersReducedMotion]);
 
+  const shownValue = prefersReducedMotion && isInView ? value : displayValue;
+
   return (
     <motion.div
       ref={containerRef}
       initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.7,
-        delay: index * 0.1,
-        ease: [0.22, 0.7, 0.2, 1],
+        duration: 0.65,
+        delay: index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className="space-y-2.5"
+      className="will-change-transform space-y-2.5"
     >
       <div className="flex items-center justify-between text-sm sm:text-base font-medium">
-        <span className="font-heading font-semibold text-[#F7F5F0] text-sm sm:text-base flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#4FD1C5] shrink-0" />
+        <span className="font-heading font-semibold text-[#F8FAFC] text-sm sm:text-base flex items-center gap-2.5">
+          <BrandIcon name={name} size={16} onDark />
           {name}
         </span>
-        <span className="font-body font-bold text-[#4FD1C5] text-sm sm:text-base tabular-nums tracking-wide">
-          {displayValue}%
+        <span className="font-body font-bold text-[#A5C8F0] text-sm sm:text-base tabular-nums tracking-wide">
+          {shownValue}%
         </span>
       </div>
 
       {/* Progress Track */}
-      <div className="h-3 sm:h-3.5 w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-full p-0.5 overflow-hidden shadow-inner">
+      <div className="h-3 sm:h-3.5 w-full bg-[#071221]/90 border border-[rgba(154,194,240,0.15)] rounded-full p-0.5 overflow-hidden shadow-inner">
         <motion.div
           initial={{ width: "0%" }}
           whileInView={{ width: `${value}%` }}
@@ -191,11 +201,11 @@ function ProgressBar({
           transition={
             prefersReducedMotion
               ? { duration: 0 }
-              : { duration: 1.4, delay: index * 0.1, ease: [0.22, 0.7, 0.2, 1] }
+              : { duration: 1.2, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }
           }
-          className="h-full rounded-full bg-gradient-to-r from-[#2BB3A8] via-[#4FD1C5] to-[#B5F5EC] shadow-[0_0_12px_rgba(79,209,197,0.4)] relative"
+          className="h-full rounded-full bg-gradient-to-r from-[#7FA6D4] via-[#A5C8F0] to-[#D6E8FF] shadow-[0_0_12px_rgba(165,200,240,0.35)] relative"
         >
-          <div className="absolute right-0 top-0 bottom-0 w-2.5 bg-white/60 rounded-full blur-[1px]" />
+          <div className="absolute right-0 top-0 bottom-0 w-2.5 bg-white/75 rounded-full blur-[1px]" />
         </motion.div>
       </div>
     </motion.div>
@@ -223,13 +233,13 @@ function CategoryBlock({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.7,
+        duration: 0.65,
         delay: (index % 3) * 0.08,
-        ease: [0.22, 0.7, 0.2, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
@@ -237,25 +247,28 @@ function CategoryBlock({
         opacity: isDimmed ? 0.45 : 1,
         scale: !prefersReducedMotion && !isDimmed ? 1 : 0.99,
       }}
-      className="group relative rounded-[20px] surface-card p-6 sm:p-7 shadow-[0_12px_35px_rgba(10,18,34,0.4)] transition-all duration-300 hover:border-[#4FD1C5]/60 hover:-translate-y-1 overflow-hidden flex flex-col justify-between"
+      className="will-change-transform group relative rounded-[20px] surface-card glass-card-interactive p-6 sm:p-7 overflow-hidden flex flex-col justify-between"
     >
-      {/* Soft Ambient Glow on Hover */}
+      {/* Top specular highlight on hover */}
       <div
         aria-hidden="true"
-        className="absolute -inset-1 rounded-[20px] bg-[#4FD1C5]/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A5C8F0]/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
       />
 
       <div className="relative z-10">
         <div className="flex items-center gap-2.5 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-[#4FD1C5]/15 border border-[#4FD1C5]/30 flex items-center justify-center text-[#B5F5EC] shrink-0">
-            <Icon className="w-4 h-4 text-[#4FD1C5]" />
+          <div className="w-8 h-8 rounded-lg bg-[#071221]/85 border border-[rgba(154,194,240,0.2)] flex items-center justify-center shrink-0">
+            <Icon
+              className="w-4 h-4"
+              style={{ color: CATEGORY_ICON_COLORS[categoryItem.category] || "#A5C8F0" }}
+            />
           </div>
-          <h3 className="font-heading font-bold text-xs sm:text-sm tracking-wider uppercase text-[#B5F5EC]">
+          <h3 className="font-heading font-bold text-xs sm:text-sm tracking-wider uppercase text-[#F8FAFC]">
             {categoryItem.category}
           </h3>
         </div>
 
-        {/* Chips with subtle floating bob */}
+        {/* Frosted glass skill pills with authentic brand icons */}
         <div className="flex flex-wrap gap-2 sm:gap-2.5">
           {categoryItem.skills.map((skill, chipIndex) => (
             <motion.span
@@ -264,8 +277,8 @@ function CategoryBlock({
                 prefersReducedMotion
                   ? undefined
                   : {
-                      y: [0, chipIndex % 2 === 0 ? -4 : 4, 0],
-                    }
+                    y: [0, chipIndex % 2 === 0 ? -3 : 3, 0],
+                  }
               }
               transition={{
                 duration: 6,
@@ -273,9 +286,10 @@ function CategoryBlock({
                 ease: "easeInOut",
                 delay: (chipIndex % 4) * 0.4,
               }}
-              className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#16203A]/70 border border-[#4FD1C5]/20 text-[#F7F5F0]/90 font-body text-xs sm:text-sm font-medium hover:border-[#4FD1C5] hover:text-[#B5F5EC] hover:bg-[#4FD1C5]/10 hover:shadow-[0_0_12px_rgba(79,209,197,0.3)] transition-all duration-200 cursor-default select-none"
+              className="will-change-transform inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-[rgba(154,194,240,0.16)] text-[#CBD8E8] font-body text-xs sm:text-sm font-medium hover:border-[rgba(175,212,250,0.42)] hover:text-[#F8FAFC] hover:bg-[#173E73]/30 hover:shadow-[0_0_14px_rgba(165,200,240,0.2)] transition-colors duration-200 cursor-default select-none"
             >
-              {skill}
+              <BrandIcon name={skill} size={14} onDark />
+              <span>{skill}</span>
             </motion.span>
           ))}
         </div>
@@ -290,18 +304,19 @@ export function SkillsSection() {
 
   return (
     <section id="skills" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-[1160px] mx-auto">
+      <CyberGrid3D />
+      <div className="max-w-[1160px] mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3">Core Stack</div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F7F5F0] tracking-tight">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F8FAFC] tracking-tight">
             Skills &amp; Expertise
           </h2>
         </div>
 
         {/* 1. Core Competency Progress Bars */}
-        <div className="max-w-3xl mx-auto mb-20 surface-card rounded-[24px] p-7 sm:p-10 shadow-[0_16px_50px_rgba(10,18,34,0.4)]">
-          <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F7F5F0] mb-8 text-center sm:text-left">
+        <div className="max-w-3xl mx-auto mb-20 surface-card rounded-[24px] p-7 sm:p-10">
+          <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F8FAFC] mb-8 text-center sm:text-left">
             Core Competencies
           </h3>
           <div className="space-y-6">
@@ -319,7 +334,7 @@ export function SkillsSection() {
 
         {/* 2. Tech Stack Groups (Spotlight effect on hover) */}
         <div>
-          <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F7F5F0] mb-8 text-center sm:text-left">
+          <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F8FAFC] mb-8 text-center sm:text-left">
             Tech Stack Directory
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

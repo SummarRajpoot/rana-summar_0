@@ -9,10 +9,10 @@
   overflow: hidden;
   isolation: isolate;
   font-family: var(--font-body, "Inter", sans-serif);
-  color: #F7F5F0;
+  color: #F8FAFC;
   /* Solid opaque background — never fade this layer */
   opacity: 1;
-  background: linear-gradient(180deg, #1F2D52 0%, #16203A 100%);
+  background: linear-gradient(180deg, #0A1F3D 0%, #040B14 100%);
   clip-path: circle(150% at 50% 50%);
   will-change: clip-path;
   pointer-events: auto;
@@ -30,7 +30,7 @@
 .grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(79, 209, 197, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(165, 200, 240, 0.08) 1px, transparent 1px);
   background-size: 34px 34px;
   pointer-events: none;
 }
@@ -52,7 +52,7 @@
   font-size: 15px;
   line-height: 22px;
   font-style: normal;
-  color: #4FD1C5;
+  color: #8BBCEB;
   opacity: 0.28;
   animation: rain linear infinite;
   white-space: pre;
@@ -70,14 +70,14 @@
 }
 
 .net line {
-  stroke: rgba(79, 209, 197, 0.3);
+  stroke: rgba(165, 200, 240, 0.28);
   stroke-width: 1;
   stroke-dasharray: 4 7;
   animation: dash 3s linear infinite;
 }
 
 .net circle {
-  fill: #B5F5EC;
+  fill: #CBE2FC;
   animation: pl 2.4s ease-in-out infinite;
 }
 
@@ -88,7 +88,7 @@
   font-weight: 500;
   font-size: clamp(9px, 1.8vw, 11px);
   letter-spacing: 0.2em;
-  color: #AEB8D0;
+  color: #8A9FB8;
   opacity: 0.7;
   pointer-events: none;
   user-select: none;
@@ -107,13 +107,13 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 9999px;
-  background: #141D35;
-  border: 1px solid rgba(79, 209, 197, 0.35);
+  background: rgba(11, 24, 43, 0.85);
+  border: 1px solid rgba(154, 194, 240, 0.28);
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: clamp(10px, 1.8vw, 11px);
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: #AEB8D0;
+  color: #8A9FB8;
   cursor: pointer;
   transition: all 0.2s ease;
   outline: none;
@@ -121,19 +121,19 @@
 
 .skipBtn:hover,
 .skipBtn:focus-visible {
-  border-color: #4FD1C5;
-  color: #B5F5EC;
-  background: #1A2645;
-  box-shadow: 0 0 16px rgba(79, 209, 197, 0.25);
+  border-color: #A5C8F0;
+  color: #CBE2FC;
+  background: rgba(23, 62, 115, 0.45);
+  box-shadow: 0 0 16px rgba(165, 200, 240, 0.22);
 }
 
 .skipKbd {
   font-size: 9px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: rgba(79, 209, 197, 0.15);
-  color: #4FD1C5;
-  border: 1px solid rgba(79, 209, 197, 0.25);
+  background: rgba(165, 200, 240, 0.14);
+  color: #A5C8F0;
+  border: 1px solid rgba(165, 200, 240, 0.24);
 }
 
 /* Terminal Window */
@@ -143,10 +143,10 @@
   top: 50%;
   transform: translate(-50%, -50%);
   width: min(640px, 90vw);
-  border: 1px solid rgba(79, 209, 197, 0.35);
+  border: 1px solid rgba(154, 194, 240, 0.28);
   border-radius: 18px;
-  background: #141D35;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), 0 0 60px rgba(79, 209, 197, 0.12);
+  background: rgba(11, 24, 43, 0.92);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 60px rgba(165, 200, 240, 0.12);
   opacity: 0;
   animation: tm 7.6s linear forwards;
   z-index: 25;
@@ -157,18 +157,18 @@
   align-items: center;
   gap: 8px;
   padding: 12px 18px;
-  border-bottom: 1px solid rgba(79, 209, 197, 0.2);
+  border-bottom: 1px solid rgba(154, 194, 240, 0.16);
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-weight: 500;
   font-size: clamp(10px, 2vw, 12px);
-  color: #AEB8D0;
+  color: #8A9FB8;
 }
 
 .dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #4FD1C5;
+  background: #A5C8F0;
   opacity: 0.7;
 }
 
@@ -198,12 +198,12 @@
   overflow: hidden;
   white-space: nowrap;
   vertical-align: top;
-  color: #C9D1E3;
+  color: #CBD8E8;
   width: 0;
 }
 
 .ty::first-letter {
-  color: #4FD1C5;
+  color: #A5C8F0;
 }
 
 .t1 {
@@ -234,15 +234,15 @@
   flex: 1;
   height: 5px;
   border-radius: 9px;
-  background: rgba(79, 209, 197, 0.15);
+  background: rgba(165, 200, 240, 0.14);
   overflow: hidden;
 }
 
 .pbf {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #2BB3A8, #B5F5EC);
-  box-shadow: 0 0 14px rgba(79, 209, 197, 0.7);
+  background: linear-gradient(90deg, #7FA6D4, #CBE2FC);
+  box-shadow: 0 0 14px rgba(165, 200, 240, 0.55);
   transition: width 0.08s linear;
 }
 
@@ -250,7 +250,7 @@
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-weight: 600;
   font-size: 13px;
-  color: #B5F5EC;
+  color: #CBE2FC;
   min-width: 42px;
   text-align: right;
 }
@@ -262,8 +262,8 @@
   right: 0;
   top: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #B5F5EC, transparent);
-  box-shadow: 0 0 24px 4px rgba(79, 209, 197, 0.6);
+  background: linear-gradient(90deg, transparent, #CBE2FC, transparent);
+  box-shadow: 0 0 24px 4px rgba(165, 200, 240, 0.48);
   opacity: 0;
   pointer-events: none;
   animation: sc 7.6s linear forwards;
@@ -324,8 +324,8 @@
   height: 10px;
   margin-left: -5px;
   border-radius: 50%;
-  background: #B5F5EC;
-  box-shadow: 0 0 16px 3px rgba(79, 209, 197, 0.8);
+  background: #CBE2FC;
+  box-shadow: 0 0 16px 3px rgba(165, 200, 240, 0.65);
 }
 
 .rs {
@@ -334,12 +334,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(2.5rem, 8vw, 4.375rem);
-  color: #B5F5EC;
+  color: #CBE2FC;
   animation: rs 7.6s linear forwards;
-  text-shadow: 0 0 30px rgba(79, 209, 197, 0.4);
+  text-shadow: 0 0 30px rgba(165, 200, 240, 0.35);
 }
 
 .nm {
@@ -348,7 +348,7 @@
   justify-content: center;
   align-items: baseline;
   gap: clamp(8px, 2vw, 18px);
-  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif);
   font-weight: 700;
   font-size: clamp(1.75rem, 5.5vw, 3.375rem);
   animation: nm 7.6s linear forwards;
@@ -357,7 +357,7 @@
 .nm em {
   font-style: italic;
   font-weight: 500;
-  background: linear-gradient(90deg, #4FD1C5, #B5F5EC, #4FD1C5);
+  background: linear-gradient(90deg, #A5C8F0, #CBE2FC, #8BBCEB, #A5C8F0);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -369,7 +369,7 @@
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-weight: 500;
   font-size: clamp(1.2rem, 3.8vw, 2.5rem);
-  color: #4FD1C5;
+  color: #7FA6D4;
 }
 
 .sb {
@@ -378,7 +378,7 @@
   font-weight: 500;
   font-size: clamp(0.65rem, 2vw, 0.8125rem);
   letter-spacing: clamp(0.16em, 2vw, 0.28em);
-  color: #AEB8D0;
+  color: #8A9FB8;
   animation: sb 7.6s linear forwards;
 }
 

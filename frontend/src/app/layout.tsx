@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
 import { AIChatBot } from "@/components/AIChatBot";
 import { IntroGate } from "@/components/IntroGate";
 import { SmoothScroll } from "@/components/luxury/SmoothScroll";
@@ -9,27 +8,8 @@ import { CustomCursor } from "@/components/luxury/CustomCursor";
 import { FilmGrain } from "@/components/luxury/FilmGrain";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap";
 
 const SITE_URL = "https://ranasummar.vercel.app";
 const heroImageUrl = "/images/WhatsApp%20Image%202026-05-17%20at%2012.38.50%20AM.jpg";
@@ -156,11 +136,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="min-h-full flex flex-col bg-[#1B2745] text-[#F7F5F0] relative selection:bg-[#4FD1C5]/30 selection:text-[#B5F5EC]">
+    <html lang="en" suppressHydrationWarning className="h-full antialiased scroll-smooth">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
+      <body className="min-h-full flex flex-col bg-[#040B14] text-[#F8FAFC] relative selection:bg-[#A5C8F0]/25 selection:text-[#CBE2FC]">
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var q=new URLSearchParams(location.search);var f=q.get("intro")==="1"||q.get("intro")==="true";if(!f&&sessionStorage.getItem("introSeen")==="true")document.documentElement.classList.add("intro-seen")}catch(e){}`,

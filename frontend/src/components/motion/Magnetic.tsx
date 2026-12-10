@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, ReactNode } from "react";
+import { useRef, ReactNode } from "react";
 import { motion, useSpring, useReducedMotion } from "framer-motion";
 
 interface MagneticProps {
@@ -12,19 +12,23 @@ interface MagneticProps {
 
 export function Magnetic({
   children,
-  strength = 0.35,
+  strength = 0.28,
   radius = 80,
   className = "",
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
 
-  const springConfig = { damping: 15, stiffness: 150, mass: 0.1 };
+  const springConfig = { damping: 18, stiffness: 220, mass: 0.15 };
   const x = useSpring(0, springConfig);
   const y = useSpring(0, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || !ref.current) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
+
     const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const centerX = left + width / 2;
@@ -58,10 +62,9 @@ export function Magnetic({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x, y }}
-      className={`inline-block ${className}`}
+      className={`will-change-transform inline-block ${className}`}
     >
       {children}
     </motion.div>
   );
 }
-

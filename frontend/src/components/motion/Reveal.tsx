@@ -14,8 +14,8 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.9,
-  yOffset = 32,
+  duration = 0.72,
+  yOffset = 24,
   className = "",
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -28,16 +28,15 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration,
         delay,
-        ease: [0.22, 0.7, 0.2, 1], // Luxury entrance easing
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className={className}
+      className={`will-change-transform ${className}`}
     >
       {children}
     </motion.div>
   );
 }
-

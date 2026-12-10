@@ -37,14 +37,13 @@ export function RollButton({
   let variantClasses = "";
   if (variant === "primary") {
     variantClasses =
-      "btn-primary-luxury ring-2 ring-[#4FD1C5]/30 shadow-[0_0_24px_rgba(79,209,197,0.3)] hover:shadow-[0_0_32px_rgba(181,245,236,0.55)] text-[#1B2745]";
+      "bg-gradient-to-r from-[#A4C8F7] to-[#C9E1FF] hover:from-[#B8D6FC] hover:to-[#DCEEFF] text-[#050E1B] border border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_0_28px_rgba(165,200,240,0.28)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_0_34px_rgba(203,226,252,0.38)] hover:-translate-y-0.5";
   } else if (variant === "secondary") {
     variantClasses =
-      "border-[1.5px] border-[#4FD1C5] text-[#F7F5F0] hover:bg-[#4FD1C5]/15 hover:border-[#B5F5EC] hover:shadow-[0_0_20px_rgba(79,209,197,0.25)]";
+      "bg-white/[0.06] border border-[#A5C8F0]/25 text-[#F8FAFC] backdrop-blur-md shadow-[inset_0_1px_0_rgba(214,233,255,0.09)] hover:bg-white/[0.11] hover:border-[#A5C8F0]/45 hover:shadow-[0_10px_26px_-6px_rgba(165,200,240,0.2)] hover:-translate-y-0.5";
   } else {
-    // Tertiary (ivory solid button)
     variantClasses =
-      "bg-[#F7F5F0] text-[#1B2745] hover:bg-[#B5F5EC] hover:shadow-[0_0_20px_rgba(181,245,236,0.4)]";
+      "bg-[#CBE2FC] text-[#050E1B] hover:bg-[#DCEEFF] hover:shadow-[0_10px_28px_-6px_rgba(165,200,240,0.35)] hover:-translate-y-0.5";
   }
 
   const baseClasses = `group relative inline-flex items-center justify-center w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-full transition-all duration-300 overflow-hidden cursor-pointer active:scale-95 ${variantClasses} ${className}`;
@@ -62,12 +61,12 @@ export function RollButton({
           {variant === "primary" ? (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full animate-[sweep_4s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              className="will-change-transform pointer-events-none absolute inset-0 -translate-x-full animate-[sweep_4s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/35 to-transparent"
             />
           ) : (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#4FD1C5]/20 to-transparent"
+              className="will-change-transform pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#A5C8F0]/20 to-transparent"
             />
           )}
           {content}
@@ -82,12 +81,12 @@ export function RollButton({
         {variant === "primary" ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -translate-x-full animate-[sweep_4s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent"
+            className="will-change-transform pointer-events-none absolute inset-0 -translate-x-full animate-[sweep_4s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/45 to-transparent"
           />
         ) : (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#4FD1C5]/20 to-transparent"
+            className="will-change-transform pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#A5C8F0]/20 to-transparent"
           />
         )}
         {content}

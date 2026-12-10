@@ -4,7 +4,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
+import { BrandIcon } from "@/components/icons/BrandIcon";
 
 interface ProjectItem {
   id: string;
@@ -105,12 +106,12 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
         style={{
           scale: prefersReducedMotion ? 1 : scale,
         }}
-        className="surface-card rounded-[24px] border border-[#4FD1C5]/25 overflow-hidden shadow-[0_20px_60px_rgba(10,18,34,0.6)] backdrop-blur-md transition-all duration-300 hover:border-[#4FD1C5]/60 hover:shadow-[0_25px_70px_rgba(79,209,197,0.2)] relative group"
+        className="surface-card rounded-[24px] border border-[rgba(154,194,240,0.16)] overflow-hidden shadow-[0_20px_60px_rgba(2,8,18,0.75)] backdrop-blur-md transition-all duration-300 hover:border-[rgba(175,212,250,0.34)] hover:shadow-[0_24px_70px_rgba(148,194,242,0.16)] relative group"
       >
         {/* Subtle Luxury Top Specular Highlight */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#4FD1C5]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
+          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A5C8F0]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
         />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-7 lg:p-9 items-center">
           {/* Project Screenshot / Media Area in a luxury browser frame */}
@@ -119,27 +120,27 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
             onClick={() => targetUrl && window.open(targetUrl, "_blank")}
             className="lg:col-span-7 relative group cursor-pointer"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-[#4FD1C5]/30 bg-[#141D35] shadow-[0_12px_40px_rgba(0,0,0,0.5)] group-hover:border-[#4FD1C5]/70 group-hover:shadow-[0_16px_50px_rgba(79,209,197,0.22)] transition-all duration-500">
+            <div className="relative rounded-2xl overflow-hidden border border-[rgba(154,194,240,0.16)] bg-[#06101F]/90 shadow-[0_12px_40px_rgba(0,0,0,0.55)] group-hover:border-[rgba(175,212,250,0.34)] group-hover:shadow-[0_16px_50px_rgba(148,194,242,0.16)] transition-all duration-500">
               {/* Browser window header bar */}
-              <div className="flex items-center justify-between px-4 py-2.5 bg-[#1B2745]/90 border-b border-[#4FD1C5]/15 backdrop-blur-sm select-none">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#071221]/92 border-b border-[rgba(154,194,240,0.14)] backdrop-blur-sm select-none">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80" />
                 </div>
-                <div className="px-3 py-0.5 rounded-md bg-[#141D35] border border-[#4FD1C5]/15 text-[11px] font-mono text-[#AEB8D0]/80 truncate max-w-[200px] sm:max-w-[280px]">
+                <div className="px-3 py-0.5 rounded-md bg-[#06101F] border border-[rgba(154,194,240,0.15)] text-[11px] font-mono text-[#8A9FB8] truncate max-w-[200px] sm:max-w-[280px]">
                   {project.liveDemo && project.liveDemo !== "#"
                     ? project.liveDemo.replace(/^https?:\/\//, "").replace(/\/$/, "")
                     : "preview"}
                 </div>
-                <div className="flex items-center text-[#4FD1C5] opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex items-center text-[#A5C8F0] opacity-0 group-hover:opacity-100 transition-opacity">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </div>
               </div>
 
               {/* Full Screenshot Container with natural 1370/648 aspect ratio */}
               {project.image ? (
-                <div className="relative w-full aspect-[1370/648] bg-[#0F172A] overflow-hidden">
+                <div className="relative w-full aspect-[1370/648] bg-[#040B14] overflow-hidden">
                   <Image
                     src={project.image}
                     alt={`${project.title} — project screenshot`}
@@ -149,11 +150,11 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
                     priority={index === 0}
                   />
                   {/* Subtle inner highlight */}
-                  <div className="absolute inset-0 pointer-events-none border border-white/5 rounded-b-2xl" />
+                  <div className="absolute inset-0 pointer-events-none border border-white/[0.06] rounded-b-2xl" />
                 </div>
               ) : (
-                <div className="w-full aspect-[1370/648] flex items-center justify-center bg-gradient-to-br from-[#293962] to-[#1B2745] p-8 text-center">
-                  <span className="font-heading italic text-3xl sm:text-4xl text-[#4FD1C5]/40 font-bold select-none">
+                <div className="w-full aspect-[1370/648] flex items-center justify-center bg-gradient-to-br from-[#0A1F3D] to-[#040B14] p-8 text-center">
+                  <span className="font-heading text-3xl sm:text-4xl text-[#A5C8F0]/45 font-bold select-none">
                     {project.title}
                   </span>
                 </div>
@@ -166,45 +167,47 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
             <div>
               <div className="flex items-center justify-between gap-4 mb-3">
                 <span className="eyebrow-label text-xs">Project 0{index + 1}</span>
-                <span className="text-xs font-semibold text-[#AEB8D0]">
+                <span className="text-xs font-semibold font-mono text-[#8A9FB8]">
                   0{index + 1} / 0{total}
                 </span>
               </div>
 
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#F7F5F0] mb-3">
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#F8FAFC] mb-3">
                 {project.title}
               </h3>
 
-              <p className="font-body text-[#C9D1E3] text-sm sm:text-base leading-relaxed mb-5">
+              <p className="font-body text-[#CBD8E8] text-sm sm:text-base leading-relaxed mb-5">
                 {project.description}
               </p>
 
-              {/* Tags with stagger */}
+              {/* Tags with stagger & brand icons */}
               <div className="flex flex-wrap gap-2 mb-6">
                 {project.tags.map((tag, tIdx) => (
                   <motion.span
                     key={tag}
                     initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.3, delay: tIdx * 0.03 }}
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-[#141D35] text-[#B5F5EC] border border-[#4FD1C5]/20"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-white/[0.04] text-[#CBD8E8] border border-[rgba(154,194,240,0.16)] hover:border-[rgba(175,212,250,0.34)] hover:text-[#F8FAFC] transition-colors"
                   >
-                    {tag}
+                    <BrandIcon name={tag} size={13} onDark />
+                    <span>{tag}</span>
                   </motion.span>
                 ))}
               </div>
             </div>
 
-            {/* Links with sliding arrows */}
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[#4FD1C5]/15">
+            {/* Links with sliding arrows & platform icons */}
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[rgba(165,200,240,0.12)]">
               {project.liveDemo && project.liveDemo !== "#" && (
                 <Link
                   href={project.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#4FD1C5] hover:text-[#B5F5EC] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#A5C8F0] hover:text-[#CBE2FC] transition-colors"
                 >
+                  <Globe className="w-3.5 h-3.5 text-[#7FA6D4]" aria-hidden="true" />
                   <span>View Live Demo</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -214,8 +217,9 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
                   href={project.frontend}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#C9D1E3] hover:text-[#F7F5F0] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#CBD8E8] hover:text-[#F8FAFC] transition-colors"
                 >
+                  <BrandIcon name="GitHub" size={14} onDark />
                   <span>Frontend</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -225,8 +229,9 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
                   href={project.backend}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#C9D1E3] hover:text-[#F7F5F0] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#CBD8E8] hover:text-[#F8FAFC] transition-colors"
                 >
+                  <BrandIcon name="GitHub" size={14} onDark />
                   <span>Backend</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -236,8 +241,9 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#C9D1E3] hover:text-[#F7F5F0] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#CBD8E8] hover:text-[#F8FAFC] transition-colors"
                 >
+                  <BrandIcon name="GitHub" size={14} onDark />
                   <span>GitHub</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -256,7 +262,7 @@ export function ProjectsSection() {
       <div className="max-w-[1160px] mx-auto">
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3 justify-center">Featured Work</div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F7F5F0] tracking-tight">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F8FAFC] tracking-tight">
             Featured Projects
           </h2>
         </div>

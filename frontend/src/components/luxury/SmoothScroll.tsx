@@ -9,31 +9,28 @@ export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Respect prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.1,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      touchMultiplier: 2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.8,
     });
     lenisRef.current = lenis;
 
-    // Lock scrolling while intro is running
-    if (!ready) {
-      lenis.stop();
-    }
+    // Keep locked until the [ready] effect starts it cleanly after intro
+    lenis.stop();
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
 
-    function raf(time: number) {
+    const raf = (time: number) => {
       lenis.raf(time);
       animationFrameId = requestAnimationFrame(raf);
-    }
+    };
 
     animationFrameId = requestAnimationFrame(raf);
 
@@ -44,7 +41,6 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // Update lenis running state when intro completes
   useEffect(() => {
     if (!lenisRef.current) return;
     if (ready) {

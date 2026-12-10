@@ -21,7 +21,7 @@ export function CustomCursor() {
     // Only enable on desktop pointer devices
     const mediaQuery = window.matchMedia("(pointer: fine)");
     if (!mediaQuery.matches) return;
-    setIsPointerDevice(true);
+    const rafId = requestAnimationFrame(() => setIsPointerDevice(true));
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -59,6 +59,7 @@ export function CustomCursor() {
     document.addEventListener("mouseenter", handleMouseEnter);
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
@@ -68,10 +69,10 @@ export function CustomCursor() {
   if (!isPointerDevice) return null;
 
   const ringSizes = {
-    default: { width: 36, height: 36, bg: "rgba(79, 209, 197, 0)", border: "rgba(79, 209, 197, 0.45)" },
-    hover: { width: 52, height: 52, bg: "rgba(79, 209, 197, 0.12)", border: "#4FD1C5" },
-    view: { width: 68, height: 68, bg: "rgba(33, 47, 84, 0.9)", border: "#4FD1C5" },
-    drag: { width: 68, height: 68, bg: "rgba(33, 47, 84, 0.9)", border: "#4FD1C5" },
+    default: { width: 36, height: 36, bg: "rgba(165, 200, 240, 0)", border: "rgba(165, 200, 240, 0.42)" },
+    hover: { width: 52, height: 52, bg: "rgba(165, 200, 240, 0.12)", border: "#A5C8F0" },
+    view: { width: 68, height: 68, bg: "rgba(11, 24, 43, 0.9)", border: "#A5C8F0" },
+    drag: { width: 68, height: 68, bg: "rgba(11, 24, 43, 0.9)", border: "#A5C8F0" },
   };
 
   const currentSize = ringSizes[cursorType];
@@ -80,7 +81,7 @@ export function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9995] overflow-hidden">
-      {/* Central 8px Teal Dot */}
+      {/* Central 8px Ice-Blue Dot */}
       <motion.div
         style={{
           x: mouseX,
@@ -93,7 +94,7 @@ export function CustomCursor() {
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ duration: 0.15 }}
-        className="w-2 h-2 rounded-full bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]"
+        className="w-2 h-2 rounded-full bg-[#A5C8F0] shadow-[0_0_8px_rgba(165,200,240,0.7)]"
       />
 
       {/* Lagging 36px Ring */}
@@ -121,12 +122,12 @@ export function CustomCursor() {
         className="rounded-full border flex items-center justify-center backdrop-blur-[1px]"
       >
         {cursorType === "view" && (
-          <span className="text-[11px] font-semibold text-[#B5F5EC] uppercase tracking-wider font-body">
+          <span className="text-[11px] font-semibold text-[#CBE2FC] uppercase tracking-wider font-body">
             View
           </span>
         )}
         {cursorType === "drag" && (
-          <span className="text-[11px] font-semibold text-[#B5F5EC] uppercase tracking-wider font-body">
+          <span className="text-[11px] font-semibold text-[#CBE2FC] uppercase tracking-wider font-body">
             Drag
           </span>
         )}

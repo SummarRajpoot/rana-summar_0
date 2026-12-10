@@ -30,8 +30,8 @@ function StarRating({ rating }: { rating: number }) {
           key={i}
           className={`w-4 h-4 ${
             i < clamped
-              ? "text-[#4FD1C5] fill-[#4FD1C5]"
-              : "text-[#AEB8D0]/30 fill-none"
+              ? "text-[#A5C8F0] fill-[#A5C8F0]"
+              : "text-[#8A9FB8]/30 fill-none"
           }`}
           aria-hidden="true"
         />
@@ -177,8 +177,8 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
 
   if (isSubmitted) {
     return (
-      <div className="surface-card rounded-[24px] p-8 sm:p-12 text-center border border-[#4FD1C5]/40 shadow-[0_16px_50px_rgba(10,18,34,0.5)]">
-        <div className="w-16 h-16 rounded-full bg-[#4FD1C5]/15 text-[#4FD1C5] mx-auto flex items-center justify-center mb-5 border border-[#4FD1C5]/30">
+      <div className="surface-card rounded-[24px] p-8 sm:p-12 text-center border border-[#A5C8F0]/30 shadow-[0_16px_50px_rgba(2,8,18,0.68)]">
+        <div className="w-16 h-16 rounded-full bg-[#173E73]/40 text-[#A5C8F0] mx-auto flex items-center justify-center mb-5 border border-[#A5C8F0]/30">
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <motion.path
               initial={{ pathLength: 0 }}
@@ -191,16 +191,16 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
             />
           </svg>
         </div>
-        <h4 className="text-[#F7F5F0] font-bold font-heading text-xl sm:text-2xl mb-2">
+        <h4 className="text-[#F8FAFC] font-bold font-heading text-xl sm:text-2xl mb-2">
           Thank you! Your review is now live.
         </h4>
-        <p className="text-[#C9D1E3] font-body text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
+        <p className="text-[#CBD8E8] font-body text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
           Your feedback has been added directly to the reviews section above. Thank you for your support!
         </p>
         <button
           type="button"
           onClick={() => setIsSubmitted(false)}
-          className="text-sm text-[#4FD1C5] hover:text-[#B5F5EC] underline font-body font-semibold cursor-pointer"
+          className="text-sm text-[#A5C8F0] hover:text-[#CBE2FC] underline font-body font-semibold cursor-pointer transition-colors"
         >
           Submit another feedback &rarr;
         </button>
@@ -213,13 +213,13 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="surface-card rounded-[24px] p-7 sm:p-10 border border-[#4FD1C5]/25 shadow-[0_16px_50px_rgba(10,18,34,0.5)]"
+      className="surface-card rounded-[24px] p-7 sm:p-10 shadow-[0_20px_50px_rgba(2,8,18,0.68)]"
     >
       <div className="eyebrow-label text-xs mb-2">Feedback</div>
-      <h3 className="text-[#F7F5F0] font-bold font-heading text-2xl sm:text-3xl mb-1.5">
+      <h3 className="text-[#F8FAFC] font-bold font-heading text-2xl sm:text-3xl mb-1.5">
         Leave a Testimonial
       </h3>
-      <p className="text-[#AEB8D0] font-body text-sm sm:text-base mb-8">
+      <p className="text-[#8A9FB8] font-body text-sm sm:text-base mb-8">
         Share your experience working with me.
       </p>
 
@@ -243,9 +243,9 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
           <div>
             <label
               htmlFor="testimonial_name"
-              className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
             >
-              Your Name <span className="text-[#4FD1C5]">*</span>
+              Your Name <span className="text-[#7FA6D4]">*</span>
             </label>
             <input
               type="text"
@@ -256,19 +256,19 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. John Doe"
-              className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+              className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
             />
-            <p className="text-[#AEB8D0]/60 text-xs mt-1 font-body">
+            <p className="text-[#8A9FB8]/80 text-xs mt-1 font-body">
               {name.length}/{MAX_NAME_LENGTH}
             </p>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body">
               Rating
             </label>
             <div
-              className="flex items-center gap-1.5 py-2.5 px-3.5 bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl w-fit"
+              className="flex items-center gap-1.5 py-2.5 px-3.5 bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl w-fit"
               role="radiogroup"
               aria-label="Rating out of 5"
             >
@@ -279,19 +279,19 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
                   onClick={() => setRating(star)}
                   onMouseEnter={() => setHoverRating(star)}
                   onMouseLeave={() => setHoverRating(0)}
-                  className="p-1 text-[#4FD1C5] transition-transform hover:scale-120 focus:outline-none cursor-pointer"
+                  className="p-1 text-[#A5C8F0] transition-transform hover:scale-120 focus:outline-none cursor-pointer"
                   aria-label={`${star} star${star > 1 ? "s" : ""}`}
                 >
                   <Star
                     className={`w-5 h-5 ${
                       (hoverRating || rating) >= star
-                        ? "text-[#4FD1C5] fill-[#4FD1C5]"
-                        : "text-[#AEB8D0]/30 fill-none"
+                        ? "text-[#A5C8F0] fill-[#A5C8F0]"
+                        : "text-[#8A9FB8]/30 fill-none"
                     }`}
                   />
                 </button>
               ))}
-              <span className="text-[#B5F5EC] font-body text-xs ml-2 font-semibold">
+              <span className="text-[#CBE2FC] font-body text-xs ml-2 font-semibold">
                 {hoverRating || rating}/5
               </span>
             </div>
@@ -303,9 +303,9 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
           <div>
             <label
               htmlFor="testimonial_role"
-              className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
             >
-              Role / Title <span className="text-[#AEB8D0]/50 text-xs normal-case">(Optional)</span>
+              Role / Title <span className="text-[#8A9FB8]/70 text-xs normal-case">(Optional)</span>
             </label>
             <input
               type="text"
@@ -315,16 +315,16 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="e.g. Founder, Product Lead"
-              className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+              className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="testimonial_company"
-              className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
             >
-              Company / Platform <span className="text-[#AEB8D0]/50 text-xs normal-case">(Optional)</span>
+              Company / Platform <span className="text-[#8A9FB8]/70 text-xs normal-case">(Optional)</span>
             </label>
             <input
               type="text"
@@ -334,7 +334,7 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="e.g. Upwork, Tech Startup"
-              className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+              className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
             />
           </div>
         </div>
@@ -344,11 +344,11 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
           <div className="flex items-center justify-between mb-2">
             <label
               htmlFor="testimonial_message"
-              className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] font-body"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] font-body"
             >
-              Your Review <span className="text-[#4FD1C5]">*</span>
+              Your Review <span className="text-[#7FA6D4]">*</span>
             </label>
-            <span className="text-xs text-[#AEB8D0]/60 font-body">
+            <span className="text-xs text-[#8A9FB8] font-body">
               Min {MIN_MESSAGE_LENGTH} characters
             </span>
           </div>
@@ -362,15 +362,15 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Share your feedback (minimum 20 characters)..."
-            className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm resize-none"
+            className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm resize-none"
           />
           <div className="flex items-center justify-between mt-1 text-xs font-body">
-            <span className={message.trim().length > 0 && message.trim().length < MIN_MESSAGE_LENGTH ? "text-[#4FD1C5]" : "text-[#AEB8D0]/60"}>
+            <span className={message.trim().length > 0 && message.trim().length < MIN_MESSAGE_LENGTH ? "text-[#A5C8F0]" : "text-[#8A9FB8]"}>
               {message.trim().length < MIN_MESSAGE_LENGTH
                 ? `${MIN_MESSAGE_LENGTH - message.trim().length} more characters needed`
                 : "Length requirement met"}
             </span>
-            <span className="text-[#AEB8D0]/60">
+            <span className="text-[#8A9FB8]">
               {message.length}/{MAX_MESSAGE_LENGTH}
             </span>
           </div>
@@ -386,10 +386,10 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
           <button
             type="submit"
             disabled={submitDisabled}
-            className="w-full sm:w-auto btn-primary-luxury px-9 py-3.5 rounded-full font-body font-semibold hover:brightness-110 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base text-[#1B2745] cursor-pointer shadow-[0_0_20px_rgba(79,209,197,0.3)]"
+            className="w-full sm:w-auto btn-primary-luxury px-9 py-3.5 rounded-full font-body font-semibold text-[#050E1B] hover:brightness-105 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base cursor-pointer"
           >
             {isSubmitting ? (
-              <span className="w-5 h-5 border-2 border-[#1B2745] border-t-transparent rounded-full animate-spin" />
+              <span className="w-5 h-5 border-2 border-[#050E1B] border-t-transparent rounded-full animate-spin" />
             ) : (
               <>
                 <span>Submit Testimonial</span>
@@ -433,8 +433,36 @@ export function TestimonialsSection() {
   }, []);
 
   useEffect(() => {
-    loadTestimonials();
-  }, [loadTestimonials]);
+    let cancelled = false;
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+    const run = async () => {
+      try {
+        const response = await fetch(`${baseUrl}/testimonials`);
+        if (!response.ok) {
+          throw new Error("Could not load testimonials.");
+        }
+        const data = await response.json();
+        if (!cancelled && Array.isArray(data)) {
+          setTestimonials(data);
+          setFetchError(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setFetchError("Testimonials are temporarily unavailable. Please check back soon.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleTestimonialSubmitted = (newTestimonial?: Testimonial) => {
     if (newTestimonial && newTestimonial.id) {
@@ -452,10 +480,10 @@ export function TestimonialsSection() {
       <div className="max-w-[1160px] mx-auto">
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3 justify-center">What People Say</div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F7F5F0] tracking-tight mb-4">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F8FAFC] tracking-tight mb-4">
             Testimonials
           </h2>
-          <p className="text-[#C9D1E3] font-body text-center max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#CBD8E8] font-body text-center max-w-xl mx-auto leading-relaxed">
             Genuine feedback from clients and collaborators I&apos;ve worked with.
           </p>
         </div>
@@ -466,24 +494,24 @@ export function TestimonialsSection() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="surface-card rounded-[20px] p-7 border border-[#4FD1C5]/15 animate-pulse flex flex-col justify-between h-64"
+                className="surface-card rounded-[20px] p-7 animate-pulse flex flex-col justify-between h-64"
               >
                 <div>
                   <div className="flex gap-1 mb-5">
                     {[1, 2, 3, 4, 5].map((s) => (
-                      <div key={s} className="w-4 h-4 bg-[#4FD1C5]/10 rounded" />
+                      <div key={s} className="w-4 h-4 bg-[#A5C8F0]/15 rounded" />
                     ))}
                   </div>
                   <div className="space-y-2.5">
-                    <div className="h-3.5 bg-[#4FD1C5]/10 rounded w-full" />
-                    <div className="h-3.5 bg-[#4FD1C5]/10 rounded w-5/6" />
+                    <div className="h-3.5 bg-[#A5C8F0]/12 rounded w-full" />
+                    <div className="h-3.5 bg-[#A5C8F0]/12 rounded w-5/6" />
                   </div>
                 </div>
-                <div className="flex items-center gap-3 pt-5 border-t border-[#4FD1C5]/15 mt-6">
-                  <div className="w-11 h-11 rounded-full bg-[#4FD1C5]/15 shrink-0" />
+                <div className="flex items-center gap-3 pt-5 border-t border-[rgba(165,200,240,0.12)] mt-6">
+                  <div className="w-11 h-11 rounded-full bg-[#A5C8F0]/15 shrink-0" />
                   <div className="space-y-1.5 flex-1">
-                    <div className="h-3.5 bg-[#4FD1C5]/10 rounded w-1/2" />
-                    <div className="h-3 bg-[#4FD1C5]/05 rounded w-1/3" />
+                    <div className="h-3.5 bg-[#A5C8F0]/12 rounded w-1/2" />
+                    <div className="h-3 bg-[#A5C8F0]/05 rounded w-1/3" />
                   </div>
                 </div>
               </div>
@@ -493,8 +521,8 @@ export function TestimonialsSection() {
 
         {/* Error Banner */}
         {!loading && fetchError && (
-          <div className="text-center py-10 px-6 mb-12 surface-card border border-[#4FD1C5]/20 rounded-2xl max-w-xl mx-auto">
-            <p className="text-[#C9D1E3] font-body text-sm leading-relaxed">
+          <div className="text-center py-10 px-6 mb-12 surface-card rounded-2xl max-w-xl mx-auto">
+            <p className="text-[#CBD8E8] font-body text-sm leading-relaxed">
               {fetchError}
             </p>
           </div>
@@ -503,12 +531,12 @@ export function TestimonialsSection() {
         {/* Empty State */}
         {!loading && !fetchError && testimonials.length === 0 && (
           <div className="max-w-xl mx-auto mb-16 text-center">
-            <div className="rounded-[24px] border border-dashed border-[#4FD1C5]/30 bg-[#212F54]/40 p-10 sm:p-12">
+            <div className="rounded-[24px] border border-dashed border-[#A5C8F0]/28 bg-[rgba(11,24,43,0.72)] backdrop-blur-md p-10 sm:p-12 shadow-[inset_0_1px_0_rgba(214,233,255,0.09)]">
               <span className="eyebrow-label text-xs mb-3 justify-center">No reviews yet</span>
-              <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F7F5F0] mb-2">
+              <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F8FAFC] mb-2">
                 Be the first to leave feedback
               </h3>
-              <p className="text-[#C9D1E3] font-body text-sm leading-relaxed mb-6">
+              <p className="text-[#CBD8E8] font-body text-sm leading-relaxed mb-6">
                 Have we collaborated on an AI solution, project, or contract? Share your thoughts below.
               </p>
               <button
@@ -536,40 +564,40 @@ export function TestimonialsSection() {
                   key={t.id}
                   initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="surface-card rounded-[20px] p-7 sm:p-8 border border-[#4FD1C5]/20 hover:border-[#4FD1C5]/50 transition-all duration-300 shadow-[0_12px_35px_rgba(10,18,34,0.4)] flex flex-col justify-between"
+                  className="surface-card rounded-[20px] p-7 sm:p-8 hover:border-[rgba(175,212,250,0.34)] hover:-translate-y-1 transition-all duration-300 shadow-[0_12px_35px_rgba(2,8,18,0.5)] flex flex-col justify-between"
                 >
                   <div>
                     <div className="mb-5 flex items-center justify-between">
                       <StarRating rating={t.rating || 5} />
-                      <span className="text-[#AEB8D0] text-xs font-mono">
+                      <span className="text-[#8A9FB8] text-xs font-mono">
                         Verified
                       </span>
                     </div>
 
-                    <blockquote className="text-[#F7F5F0]/90 font-body text-sm sm:text-base leading-relaxed mb-6 italic">
+                    <blockquote className="text-[#CBD8E8] font-body text-sm sm:text-base leading-relaxed mb-6 italic">
                       &ldquo;{t.message}&rdquo;
                     </blockquote>
                   </div>
 
-                  <div className="flex items-center gap-3 pt-5 border-t border-[#4FD1C5]/15 mt-2">
-                    <div className="w-11 h-11 rounded-full bg-[#16203A] border border-[#4FD1C5]/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(79,209,197,0.2)]">
-                      <span className="text-[#B5F5EC] font-bold text-sm font-heading">
+                  <div className="flex items-center gap-3 pt-5 border-t border-[rgba(165,200,240,0.12)] mt-2">
+                    <div className="w-11 h-11 rounded-full bg-[#071221]/85 border border-[#A5C8F0]/30 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(165,200,240,0.16)]">
+                      <span className="text-[#CBE2FC] font-bold text-sm font-heading">
                         {initials}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[#F7F5F0] font-bold font-heading text-base truncate">
+                      <p className="text-[#F8FAFC] font-bold font-heading text-base truncate">
                         {t.name}
                       </p>
                       {subtitle && (
-                        <p className="text-[#4FD1C5] text-xs font-body truncate mt-0.5">
+                        <p className="text-[#7FA6D4] text-xs font-body truncate mt-0.5">
                           {subtitle}
                         </p>
                       )}
                       {t.created_at && (
-                        <p className="text-[#AEB8D0] text-xs font-body mt-0.5">
+                        <p className="text-[#8A9FB8] text-xs font-body mt-0.5">
                           {formatDate(t.created_at)}
                         </p>
                       )}

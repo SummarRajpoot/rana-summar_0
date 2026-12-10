@@ -69,11 +69,7 @@ function AnimatedCounter({
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
-    if (!inView) return;
-    if (prefersReducedMotion) {
-      setCount(target);
-      return;
-    }
+    if (!inView || prefersReducedMotion) return;
 
     let startTime: number | null = null;
     let animationFrameId: number;
@@ -94,10 +90,12 @@ function AnimatedCounter({
     return () => cancelAnimationFrame(animationFrameId);
   }, [inView, target, duration, prefersReducedMotion]);
 
+  const displayedCount = prefersReducedMotion && inView ? target : count;
+
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {count}
+      {displayedCount}
       {suffix}
     </span>
   );
@@ -158,28 +156,28 @@ export function CertificatesTrustBlock({
       icon: ShieldCheck,
       title: "Authentic Documents",
       description: "Original certificates, not screenshots.",
-      color: "from-sky-400/20 to-blue-500/10 text-sky-300 border-sky-400/30",
+      color: "from-[#A5C8F0]/20 to-[#173E73]/25 text-[#CBE2FC] border-[#A5C8F0]/30",
     },
     {
       icon: Link2,
       title: "Verifiable Where Possible",
       description: "Credential links and IDs are shown when the issuer provides them.",
-      color: "from-purple-400/20 to-indigo-500/10 text-purple-300 border-purple-400/30",
+      color: "from-[#8BBCEB]/20 to-[#295B99]/25 text-[#A5C8F0] border-[#8BBCEB]/30",
     },
     {
       icon: TrendingUp,
       title: "Always Learning",
       description: "Currently deepening my skills in AI agents and full-stack development.",
-      color: "from-accent/20 to-amber-500/10 text-accent border-accent/30",
+      color: "from-[#7FA6D4]/20 to-[#0A1F3D]/35 text-[#CBE2FC] border-[#7FA6D4]/30",
     },
   ];
 
   return (
     <div className={`mt-16 sm:mt-20 relative ${className}`} style={{ perspective: 1000 }}>
-      {/* Soft Multi-Color Ambient Glow Behind the Card */}
+      {/* Soft Studio Cobalt Ambient Glow Behind the Card */}
       <div
         aria-hidden="true"
-        className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-cyan-500/20 via-purple-500/15 to-accent/25 blur-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-[#295B99]/20 via-[#A5C8F0]/15 to-[#173E73]/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
       />
 
       <motion.div
@@ -187,17 +185,16 @@ export function CertificatesTrustBlock({
         initial={
           prefersReducedMotion
             ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: 28, filter: "blur(8px)" }
+            : { opacity: 0, y: 24 }
         }
         whileInView={{
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
         }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: "some" }}
         transition={{
-          duration: 0.7,
-          ease: [0.16, 1, 0.3, 1],
+          duration: 0.65,
+          ease: [0.22, 1, 0.36, 1],
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -208,9 +205,9 @@ export function CertificatesTrustBlock({
               : undefined,
           transition: "transform 0.15s ease-out",
         }}
-        className="group relative rounded-3xl bg-gradient-to-br from-[#121212]/95 via-[#181818]/90 to-[#0e0e0e]/95 backdrop-blur-md border border-white/10 hover:border-accent/50 p-7 sm:p-10 md:p-12 shadow-[0_16px_50px_rgba(0,0,0,0.5)] overflow-hidden transition-all duration-300"
+        className="group relative rounded-3xl surface-card hover:border-[rgba(175,212,250,0.34)] p-7 sm:p-10 md:p-12 shadow-[0_20px_60px_rgba(2,8,18,0.7)] overflow-hidden transition-all duration-300"
       >
-        {/* Continuous Slow Shimmer Sweep across the Border / Surface */}
+        {/* Subtle Glacial Ice-Blue Shimmer Sweep */}
         {!prefersReducedMotion && isDesktop && (
           <motion.div
             aria-hidden="true"
@@ -223,7 +220,7 @@ export function CertificatesTrustBlock({
               ease: "easeInOut",
               repeatDelay: 2,
             }}
-            className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400/10 via-accent/15 to-transparent -skew-x-12 pointer-events-none"
+            className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-[#A5C8F0]/10 to-transparent -skew-x-12 pointer-events-none"
           />
         )}
 
@@ -233,7 +230,7 @@ export function CertificatesTrustBlock({
             aria-hidden="true"
             className="pointer-events-none absolute -inset-px rounded-3xl opacity-100 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(420px circle at ${mousePos.x}px ${mousePos.y}px, rgba(201, 162, 39, 0.14), transparent 75%)`,
+              background: `radial-gradient(420px circle at ${mousePos.x}px ${mousePos.y}px, rgba(165, 200, 240, 0.14), transparent 75%)`,
             }}
           />
         )}
@@ -241,63 +238,63 @@ export function CertificatesTrustBlock({
         {/* Top Header Block */}
         <div className="relative z-10 max-w-3xl mb-10 sm:mb-12">
           {/* Chip */}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-heading font-bold uppercase tracking-widest text-accent bg-accent/10 border border-accent/30 shadow-[0_0_10px_rgba(201,162,39,0.2)] mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-heading font-bold uppercase tracking-widest text-[#7FA6D4] bg-[#173E73]/30 border border-[#A5C8F0]/25 shadow-[0_0_12px_rgba(165,200,240,0.14)] mb-4">
             VERIFICATION
           </span>
 
           {/* Heading with Gradient Accent */}
-          <h3 className="text-2xl sm:text-4xl md:text-[2.6rem] font-bold font-heading text-white tracking-tight leading-tight mb-4">
+          <h3 className="text-2xl sm:text-4xl md:text-[2.6rem] font-bold font-heading text-[#F8FAFC] tracking-tight leading-tight mb-4">
             Every credential,{" "}
-            <span className="bg-gradient-to-r from-sky-300 via-indigo-300 to-accent bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(201,162,39,0.3)]">
+            <span className="bg-gradient-to-r from-[#A5C8F0] via-[#CBE2FC] to-[#8BBCEB] bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(165,200,240,0.22)]">
               verifiable.
             </span>
           </h3>
 
           {/* Paragraph */}
-          <p className="text-white/70 font-body text-sm sm:text-base md:text-lg leading-relaxed">
+          <p className="text-[#CBD8E8] font-body text-sm sm:text-base md:text-lg leading-relaxed">
             Each certificate listed here is genuine and earned through completed coursework and assessments. Original documents are available to view in full, and where an issuer provides a verification link or credential ID, it is included on the card. If you need additional confirmation, I&apos;m happy to provide it.
           </p>
         </div>
 
-        {/* Stats Row: 2x2 grid on mobile down to 375px, 4-col on desktop */}
-        <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 py-6 border-y border-white/10">
+        {/* Stats Row */}
+        <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 py-6 border-y border-[rgba(165,200,240,0.12)]">
           {/* Stat 1: Total Certifications */}
-          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-white tracking-tight">
+          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-[#071221]/75 border border-[rgba(154,194,240,0.15)]">
+            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-[#F8FAFC] tracking-tight">
               <AnimatedCounter target={totalCount} />
             </span>
-            <span className="text-xs sm:text-sm text-white/55 font-body font-medium mt-1">
+            <span className="text-xs sm:text-sm text-[#8A9FB8] font-body font-medium mt-1">
               Certifications
             </span>
           </div>
 
           {/* Stat 2: Unique Issuing Institutions */}
-          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-sky-300 tracking-tight">
+          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-[#071221]/75 border border-[rgba(154,194,240,0.15)]">
+            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-[#CBE2FC] tracking-tight">
               <AnimatedCounter target={uniqueIssuersCount} />
             </span>
-            <span className="text-xs sm:text-sm text-white/55 font-body font-medium mt-1">
+            <span className="text-xs sm:text-sm text-[#8A9FB8] font-body font-medium mt-1">
               Issuing Institutions
             </span>
           </div>
 
           {/* Stat 3: Latest Earned Year */}
-          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-accent tracking-tight">
+          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-[#071221]/75 border border-[rgba(154,194,240,0.15)]">
+            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-[#A5C8F0] tracking-tight">
               <AnimatedCounter target={latestYear} />
             </span>
-            <span className="text-xs sm:text-sm text-white/55 font-body font-medium mt-1">
+            <span className="text-xs sm:text-sm text-[#8A9FB8] font-body font-medium mt-1">
               Latest Earned
             </span>
           </div>
 
           {/* Stat 4: Documents Available */}
-          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-emerald-400 tracking-tight">
+          <div className="flex flex-col items-start p-3 sm:p-4 rounded-2xl bg-[#071221]/75 border border-[rgba(154,194,240,0.15)]">
+            <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-[#CBE2FC] tracking-tight">
               <AnimatedCounter target={100} suffix="%" />
-              <span className="text-lg sm:text-xl font-bold ml-1 text-white/80">Original</span>
+              <span className="text-lg sm:text-xl font-bold ml-1 text-[#CBD8E8]">Original</span>
             </span>
-            <span className="text-xs sm:text-sm text-white/55 font-body font-medium mt-1">
+            <span className="text-xs sm:text-sm text-[#8A9FB8] font-body font-medium mt-1">
               Documents Available
             </span>
           </div>
@@ -316,24 +313,24 @@ export function CertificatesTrustBlock({
                     : { opacity: 0, y: 16 }
                 }
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: 0.5,
                   delay: idx * 0.1,
-                  ease: "easeOut",
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group/item flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-all duration-300"
+                className="group/item flex items-start gap-4 p-5 rounded-2xl bg-[#071221]/65 border border-[rgba(154,194,240,0.15)] hover:border-[rgba(175,212,250,0.34)] transition-all duration-300"
               >
                 <div
-                  className={`w-11 h-11 rounded-xl bg-gradient-to-br ${feature.color} border flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(201,162,39,0.15)] group-hover/item:scale-110 transition-transform duration-300`}
+                  className={`w-11 h-11 rounded-xl bg-gradient-to-br ${feature.color} border flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(165,200,240,0.12)] group-hover/item:scale-110 transition-transform duration-300`}
                 >
-                  <Icon className="w-5 h-5 animate-pulse" />
+                  <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold font-heading text-white group-hover/item:text-accent transition-colors duration-200">
+                  <h4 className="text-base font-bold font-heading text-[#F8FAFC] group-hover/item:text-[#CBE2FC] transition-colors duration-200">
                     {feature.title}
                   </h4>
-                  <p className="text-white/60 font-body text-xs sm:text-sm leading-relaxed mt-1">
+                  <p className="text-[#CBD8E8] font-body text-xs sm:text-sm leading-relaxed mt-1">
                     {feature.description}
                   </p>
                 </div>
@@ -343,35 +340,28 @@ export function CertificatesTrustBlock({
         </div>
 
         {/* CTA Row */}
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-white/10">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-[rgba(165,200,240,0.12)]">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             {/* Primary Button */}
             <a
               href="#contact"
-              className="relative group/btn overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-accent text-surface-dark font-heading font-bold text-sm sm:text-base hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(201,162,39,0.35)]"
+              className="relative group/btn overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full btn-primary-luxury font-heading font-semibold text-sm sm:text-base active:scale-95 transition-all"
             >
               <span>Request Verification</span>
               <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              {/* Button light-sweep effect */}
-              {!prefersReducedMotion && (
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[300%] transition-transform duration-700 ease-in-out pointer-events-none"
-                />
-              )}
             </a>
 
             {/* Secondary Text Link */}
             <a
               href="#experience"
-              className="inline-flex items-center gap-1.5 text-sm sm:text-base text-white/70 hover:text-accent font-semibold transition-colors duration-200 self-start sm:self-center"
+              className="inline-flex items-center gap-1.5 text-sm sm:text-base text-[#CBD8E8] hover:text-[#A5C8F0] font-semibold transition-colors duration-200 self-start sm:self-center"
             >
               <span>View my experience</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
 
-          <span className="text-xs text-white/40 font-body self-start sm:self-center">
+          <span className="text-xs text-[#8A9FB8] font-body self-start sm:self-center">
             Verification inquiries answered promptly
           </span>
         </div>

@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
         parts: [{ text: m.content }],
       }));
 
-    let lastError: any = null;
+    let lastError: unknown = null;
 
     // Attempt generation across available models
     for (const modelName of uniqueModels) {
@@ -84,10 +84,11 @@ export async function POST(req: NextRequest) {
           status: "success",
           model: modelName,
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         lastError = err;
+        const errMessage = err instanceof Error ? err.message : String(err);
         // If it's a 404 model not found, try the next model in the fallback list
-        if (err?.message?.includes("404") || err?.message?.includes("not found")) {
+        if (errMessage.includes("404") || errMessage.includes("not found")) {
           continue;
         }
         // Otherwise break and throw
@@ -96,20 +97,21 @@ export async function POST(req: NextRequest) {
     }
 
     throw lastError || new Error("Failed to generate response across models.");
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Gemini Chat API Error:", error);
+    const rawMessage = error instanceof Error ? error.message : String(error);
 
     const errorMsg =
-      error?.message?.includes("API_KEY_INVALID")
+      rawMessage.includes("API_KEY_INVALID")
         ? "Invalid Gemini API Key. Please verify your GEMINI_API_KEY in `.env.local`."
-        : error?.message?.includes("RESOURCE_EXHAUSTED")
+        : rawMessage.includes("RESOURCE_EXHAUSTED")
         ? "Gemini API rate limit reached. Please try again in a few seconds."
         : "Failed to generate AI response. Please check server logs.";
 
     return NextResponse.json(
       {
         error: errorMsg,
-        details: process.env.NODE_ENV === "development" ? error?.message : undefined,
+        details: process.env.NODE_ENV === "development" ? rawMessage : undefined,
       },
       { status: 500 }
     );

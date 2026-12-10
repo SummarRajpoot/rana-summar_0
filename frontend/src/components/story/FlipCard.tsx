@@ -163,9 +163,9 @@ export function FlipCard({
           }}
           aria-label="Expand student card in modal"
           title="Expand card view"
-          className="absolute top-3 right-3 z-30 w-8 h-8 rounded-xl bg-black/70 backdrop-blur-md border border-accent/40 hover:border-amber-300 text-white/80 hover:text-white flex items-center justify-center transition-all shadow-md hover:scale-105 cursor-pointer"
+          className="absolute top-3 right-3 z-30 w-8 h-8 rounded-xl bg-[#071221]/85 backdrop-blur-md border border-[#A5C8F0]/30 hover:border-[#CBE2FC]/60 text-[#CBD8E8] hover:text-[#F8FAFC] flex items-center justify-center transition-all shadow-md hover:scale-105 cursor-pointer"
         >
-          <Maximize2 className="w-4 h-4 text-accent" />
+          <Maximize2 className="w-4 h-4 text-[#A5C8F0]" />
         </button>
 
         {/* The Flip Card Button */}
@@ -184,7 +184,7 @@ export function FlipCard({
               ? "Student card, back side. Press to flip."
               : "Student card, front side. Press to flip."
           }
-          className="w-full h-full relative rounded-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent block text-left"
+          className="w-full h-full relative rounded-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5C8F0] block text-left"
         >
           {/* Motion Card Inner with 3D Transform (NO overflow-hidden here to preserve 3D space) */}
           <motion.div
@@ -201,7 +201,7 @@ export function FlipCard({
               stiffness: 260,
               damping: 24,
             }}
-            className="w-full h-full relative rounded-2xl shadow-[0_10px_35px_rgba(201,162,39,0.22)] hover:shadow-[0_16px_50px_rgba(201,162,39,0.38)] transition-shadow duration-300"
+            className="w-full h-full relative rounded-2xl shadow-[0_12px_36px_rgba(165,200,240,0.16)] hover:shadow-[0_18px_48px_rgba(165,200,240,0.28)] transition-shadow duration-300"
           >
             {/* FRONT FACE */}
             <motion.div
@@ -215,7 +215,7 @@ export function FlipCard({
                   : { opacity: 1 }
               }
               transition={{ duration: 0.25 }}
-              className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-accent/50 group-hover:border-amber-300 transition-colors bg-[#120f0a]"
+              className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-[rgba(154,194,240,0.3)] group-hover:border-[#A5C8F0]/60 transition-colors bg-[#06101F]"
             >
               <Image
                 src={front}
@@ -241,14 +241,14 @@ export function FlipCard({
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none z-10 opacity-20"
                 style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23C9A227' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23A5C8F0' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
                   backgroundRepeat: "repeat",
                 }}
               />
 
               {/* Front Label */}
               <div className="absolute top-3 left-3 z-20">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-heading font-extrabold uppercase tracking-wider bg-black/80 backdrop-blur-md text-amber-200 border border-accent/40 shadow-sm">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider bg-[#071221]/85 backdrop-blur-md text-[#CBE2FC] border border-[#A5C8F0]/30 shadow-sm">
                   Front
                 </span>
               </div>
@@ -273,7 +273,7 @@ export function FlipCard({
                   : { opacity: 1 }
               }
               transition={{ duration: 0.25 }}
-              className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-accent/50 group-hover:border-amber-300 transition-colors bg-[#120f0a]"
+              className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-[rgba(154,194,240,0.3)] group-hover:border-[#A5C8F0]/60 transition-colors bg-[#06101F]"
             >
               <Image
                 src={back}
@@ -299,14 +299,14 @@ export function FlipCard({
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none z-10 opacity-20"
                 style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23C9A227' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23A5C8F0' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
                   backgroundRepeat: "repeat",
                 }}
               />
 
               {/* Back Label */}
               <div className="absolute top-3 left-3 z-20">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-heading font-extrabold uppercase tracking-wider bg-black/80 backdrop-blur-md text-amber-200 border border-accent/40 shadow-sm">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider bg-[#071221]/85 backdrop-blur-md text-[#CBE2FC] border border-[#A5C8F0]/30 shadow-sm">
                   Back
                 </span>
               </div>
@@ -326,10 +326,10 @@ export function FlipCard({
         <button
           type="button"
           onClick={handleFlip}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-heading font-semibold text-accent bg-accent/10 border border-accent/30 hover:border-accent hover:bg-accent/20 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-heading font-semibold text-[#CBE2FC] bg-white/[0.06] border border-[#A5C8F0]/25 hover:border-[#A5C8F0]/50 hover:bg-white/[0.11] transition-all cursor-pointer"
         >
           <RotateCw
-            className={`w-3.5 h-3.5 text-accent transition-transform duration-500 ${
+            className={`w-3.5 h-3.5 text-[#A5C8F0] transition-transform duration-500 ${
               isFlipped ? "rotate-180" : ""
             }`}
           />
@@ -341,7 +341,7 @@ export function FlipCard({
 
       {/* Caption Under Hint */}
       {caption && (
-        <p className="text-xs sm:text-sm text-white/70 font-body text-center max-w-[500px] leading-relaxed mt-2.5">
+        <p className="text-xs sm:text-sm text-[#8A9FB8] font-body text-center max-w-[500px] leading-relaxed mt-2.5">
           {caption}
         </p>
       )}
@@ -350,7 +350,7 @@ export function FlipCard({
       <AnimatePresence>
         {isModalOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#040B14]/90 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="flipcard-modal-title"
@@ -361,19 +361,19 @@ export function FlipCard({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               className={`relative w-full ${
                 isPortrait ? "max-w-md max-h-[92vh]" : "max-w-2xl"
-              } rounded-3xl bg-gradient-to-br from-[#16130d] via-[#1a160f] to-[#120f0a] border border-accent/40 shadow-[0_25px_70px_rgba(0,0,0,0.85)] p-5 sm:p-7 flex flex-col items-center overflow-y-auto`}
+              } rounded-3xl bg-[#071221]/95 backdrop-blur-xl border border-[rgba(154,194,240,0.25)] shadow-[0_25px_70px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(214,233,255,0.09)] p-5 sm:p-7 flex flex-col items-center overflow-y-auto`}
             >
               {/* Modal Header Bar */}
-              <div className="w-full flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+              <div className="w-full flex items-center justify-between mb-4 pb-3 border-b border-[rgba(165,200,240,0.12)]">
                 <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-accent" />
+                  <ShieldCheck className="w-4 h-4 text-[#A5C8F0]" />
                   <h4
                     id="flipcard-modal-title"
-                    className="text-sm sm:text-base font-bold font-heading text-white"
+                    className="text-sm sm:text-base font-semibold text-[#F8FAFC]"
                   >
                     Student Identity Card (Expanded View)
                   </h4>
@@ -383,7 +383,7 @@ export function FlipCard({
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close modal"
-                  className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:text-white hover:border-red-400 hover:bg-red-500/10 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-white/[0.06] border border-[#A5C8F0]/25 text-[#CBD8E8] hover:text-[#F8FAFC] hover:border-red-400/70 hover:bg-red-500/15 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -428,7 +428,7 @@ export function FlipCard({
                         ? { opacity: isFlipped ? 0 : 1 }
                         : { opacity: 1 }
                     }
-                    className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-accent/50 bg-[#120f0a]"
+                    className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-[rgba(154,194,240,0.3)] bg-[#06101F]"
                   >
                     <Image
                       src={front}
@@ -451,12 +451,12 @@ export function FlipCard({
                       aria-hidden="true"
                       className="absolute inset-0 pointer-events-none z-10 opacity-20"
                       style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23C9A227' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23A5C8F0' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
                         backgroundRepeat: "repeat",
                       }}
                     />
                     <div className="absolute top-3 left-3 z-20">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-heading font-extrabold uppercase tracking-wider bg-black/80 backdrop-blur-md text-amber-200 border border-accent/40">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider bg-[#071221]/85 backdrop-blur-md text-[#CBE2FC] border border-[#A5C8F0]/30">
                         Front
                       </span>
                     </div>
@@ -476,7 +476,7 @@ export function FlipCard({
                         ? { opacity: isFlipped ? 1 : 0 }
                         : { opacity: 1 }
                     }
-                    className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-accent/50 bg-[#120f0a]"
+                    className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border border-[rgba(154,194,240,0.3)] bg-[#06101F]"
                   >
                     <Image
                       src={back}
@@ -499,12 +499,12 @@ export function FlipCard({
                       aria-hidden="true"
                       className="absolute inset-0 pointer-events-none z-10 opacity-20"
                       style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23C9A227' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='80' viewBox='0 0 180 80'%3E%3Ctext transform='rotate(-25 90 40)' x='50%25' y='50%25' fill='%23A5C8F0' font-family='sans-serif' font-weight='bold' font-size='11' text-anchor='middle' opacity='0.4'%3Eranasummar.vercel.app%3C/text%3E%3C/svg%3E")`,
                         backgroundRepeat: "repeat",
                       }}
                     />
                     <div className="absolute top-3 left-3 z-20">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-heading font-extrabold uppercase tracking-wider bg-black/80 backdrop-blur-md text-amber-200 border border-accent/40">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider bg-[#071221]/85 backdrop-blur-md text-[#CBE2FC] border border-[#A5C8F0]/30">
                         Back
                       </span>
                     </div>
@@ -517,10 +517,10 @@ export function FlipCard({
                 <button
                   type="button"
                   onClick={handleFlip}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-heading font-semibold text-accent bg-accent/10 border border-accent/30 hover:border-accent hover:bg-accent/20 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-heading font-semibold text-[#CBE2FC] bg-white/[0.06] border border-[#A5C8F0]/25 hover:border-[#A5C8F0]/50 hover:bg-white/[0.11] transition-all cursor-pointer"
                 >
                   <RotateCw
-                    className={`w-3.5 h-3.5 text-accent transition-transform duration-500 ${
+                    className={`w-3.5 h-3.5 text-[#A5C8F0] transition-transform duration-500 ${
                       isFlipped ? "rotate-180" : ""
                     }`}
                   />
@@ -533,7 +533,7 @@ export function FlipCard({
               </div>
 
               {caption && (
-                <p className="text-xs sm:text-sm text-white/70 font-body text-center max-w-[540px] leading-relaxed mt-2.5">
+                <p className="text-xs sm:text-sm text-[#8A9FB8] font-body text-center max-w-[540px] leading-relaxed mt-2.5">
                   {caption}
                 </p>
               )}

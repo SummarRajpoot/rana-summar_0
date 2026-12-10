@@ -13,9 +13,9 @@ interface TiltCardProps {
 
 export function TiltCard({
   children,
-  maxTilt = 6,
+  maxTilt = 5.5,
   className = "",
-  glareOpacity = 0.15,
+  glareOpacity = 0.16,
   dataCursor,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -26,6 +26,10 @@ export function TiltCard({
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || !cardRef.current) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
+
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -60,18 +64,18 @@ export function TiltCard({
         transform: prefersReducedMotion
           ? undefined
           : `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-        transition: "transform 0.18s ease-out",
+        transition: "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`relative overflow-hidden ${className}`}
+      className={`will-change-transform group/tilt relative overflow-hidden ${className}`}
     >
-      {/* Glare effect */}
+      {/* Glacial Ice-Blue specular glare effect */}
       {!prefersReducedMotion && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
           style={{
             opacity: glarePos.opacity,
-            background: `radial-gradient(circle 320px at ${glarePos.x}% ${glarePos.y}%, rgba(181, 245, 236, 0.28), transparent 70%)`,
+            background: `radial-gradient(circle 340px at ${glarePos.x}% ${glarePos.y}%, rgba(165, 200, 240, 0.22), rgba(41, 91, 153, 0.08) 45%, transparent 72%)`,
           }}
         />
       )}
@@ -79,4 +83,3 @@ export function TiltCard({
     </motion.div>
   );
 }
-

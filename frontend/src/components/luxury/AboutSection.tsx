@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
 
 interface WordProps {
   children: string;
-  progress: any;
+  progress: MotionValue<number>;
   range: [number, number];
   isReducedMotion: boolean;
 }
@@ -14,13 +14,13 @@ function Word({ children, progress, range, isReducedMotion }: WordProps) {
   const opacity = useTransform(progress, range, [0.2, 1]);
 
   if (isReducedMotion) {
-    return <span className="inline-block mr-[0.25em] text-[#F7F5F0]">{children}</span>;
+    return <span className="inline-block mr-[0.25em] text-[#F8FAFC]">{children}</span>;
   }
 
   return (
     <motion.span
       style={{ opacity }}
-      className="inline-block mr-[0.25em] text-[#F7F5F0] transition-colors"
+      className="inline-block mr-[0.25em] text-[#CBD8E8]"
     >
       {children}
     </motion.span>
@@ -50,16 +50,20 @@ export function AboutSection() {
     <section
       id="about"
       ref={containerRef}
-      className="py-24 sm:py-32 px-6 relative bg-[#1B2745]/60 border-y border-[#4FD1C5]/15"
+      className="py-24 sm:py-32 px-6 relative"
     >
       <div className="max-w-[1160px] mx-auto">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="surface-card rounded-[28px] p-8 sm:p-12 md:p-16 max-w-4xl mx-auto text-center relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+          />
           <div className="eyebrow-label mb-3">About Me</div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F7F5F0] mb-12 tracking-tight">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F8FAFC] mb-10 tracking-tight">
             From Retail to <span className="font-heading italic accent-shimmer">AI Development</span>
           </h2>
 
-          <div className="space-y-8 font-body text-lg sm:text-2xl leading-relaxed text-left [text-wrap:pretty]">
+          <div className="space-y-8 font-body text-lg sm:text-xl md:text-2xl leading-relaxed text-left [text-wrap:pretty]">
             <p className="flex flex-wrap">
               {words1.map((word, i) => {
                 const start = i / totalWords;

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { AvailabilityCard } from "@/components/AvailabilityCard";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send } from "lucide-react";
+import SignalGlobe3D from "@/components/three-d/SignalGlobe3D";
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -13,8 +14,6 @@ export function ContactSection() {
     subject: "",
     message: "",
   });
-
-  const prefersReducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     const handlePrefill = (e: Event) => {
@@ -91,14 +90,16 @@ export function ContactSection() {
       id="contact"
       className="py-24 px-6 relative overflow-hidden"
     >
-      <div className="max-w-[1160px] mx-auto">
+      <SignalGlobe3D />
+
+      <div className="max-w-[1160px] mx-auto relative z-10">
         {/* Centered Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="eyebrow-label mb-3 justify-center">Get In Touch</div>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl text-[#F7F5F0] mb-4 tracking-tight">
+          <h2 className="font-heading font-bold text-3xl md:text-5xl text-[#F8FAFC] mb-4 tracking-tight">
             Let&apos;s Build Something
           </h2>
-          <p className="text-[#C9D1E3] font-body text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#CBD8E8] font-body text-base md:text-lg max-w-xl mx-auto leading-relaxed">
             Whether you need an AI agent, a full-stack web application, or want to discuss a new project — reach out below.
           </p>
         </div>
@@ -108,8 +109,8 @@ export function ContactSection() {
           {/* Contact Form Column */}
           <div className="lg:col-span-7 order-1">
             {isSubmitted ? (
-              <div className="surface-card rounded-[24px] p-8 sm:p-12 text-center border border-[#4FD1C5]/40 shadow-[0_16px_50px_rgba(10,18,34,0.5)]">
-                <div className="w-16 h-16 rounded-full bg-[#4FD1C5]/15 text-[#4FD1C5] mx-auto flex items-center justify-center mb-5 border border-[#4FD1C5]/30">
+              <div className="surface-card rounded-[24px] p-8 sm:p-12 text-center border border-[#A5C8F0]/30 shadow-[0_20px_50px_rgba(2,8,18,0.7)]">
+                <div className="w-16 h-16 rounded-full bg-[#173E73]/40 text-[#A5C8F0] mx-auto flex items-center justify-center mb-5 border border-[#A5C8F0]/30">
                   <svg
                     className="w-8 h-8"
                     fill="none"
@@ -127,10 +128,10 @@ export function ContactSection() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold font-heading text-[#F7F5F0] mb-2">
+                <h3 className="text-2xl font-bold font-heading text-[#F8FAFC] mb-2">
                   Message Sent!
                 </h3>
-                <p className="text-[#C9D1E3] font-body text-base sm:text-lg mb-6 leading-relaxed">
+                <p className="text-[#CBD8E8] font-body text-base sm:text-lg mb-6 leading-relaxed">
                   Thanks for reaching out — I&apos;ll get back to you within 24 hours.
                 </p>
                 <button
@@ -145,7 +146,7 @@ export function ContactSection() {
                       message: "",
                     });
                   }}
-                  className="text-sm text-[#4FD1C5] hover:text-[#B5F5EC] underline font-body font-semibold cursor-pointer"
+                  className="text-sm text-[#A5C8F0] hover:text-[#CBE2FC] underline font-body font-semibold cursor-pointer transition-colors"
                 >
                   Send another message &rarr;
                 </button>
@@ -155,13 +156,13 @@ export function ContactSection() {
                 onSubmit={handleSubmit}
                 animate={hasError ? { x: [-10, 10, -8, 8, -4, 4, 0] } : {}}
                 transition={{ duration: 0.4 }}
-                className="surface-card rounded-[24px] p-7 sm:p-10 border border-[#4FD1C5]/25 shadow-[0_16px_50px_rgba(10,18,34,0.5)] space-y-6"
+                className="surface-card rounded-[24px] p-7 sm:p-10 shadow-[0_20px_50px_rgba(2,8,18,0.7)] space-y-6"
               >
-                <div className="border-b border-[#4FD1C5]/15 pb-4 mb-2">
-                  <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#F7F5F0]">
+                <div className="border-b border-[rgba(165,200,240,0.12)] pb-4 mb-2">
+                  <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#F8FAFC]">
                     Send a Message
                   </h3>
-                  <p className="text-[#AEB8D0] font-body text-xs sm:text-sm mt-1">
+                  <p className="text-[#8A9FB8] font-body text-xs sm:text-sm mt-1">
                     Fill out the form below to kickstart your inquiry.
                   </p>
                 </div>
@@ -177,9 +178,9 @@ export function ContactSection() {
                   <div className="relative">
                     <label
                       htmlFor="first_name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
                     >
-                      First Name <span className="text-[#4FD1C5]">*</span>
+                      First Name <span className="text-[#7FA6D4]">*</span>
                     </label>
                     <input
                       type="text"
@@ -189,15 +190,15 @@ export function ContactSection() {
                       value={formData.first_name}
                       onChange={handleChange}
                       placeholder="Rana"
-                      className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+                      className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
                     />
                   </div>
                   <div className="relative">
                     <label
                       htmlFor="last_name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
                     >
-                      Last Name <span className="text-[#4FD1C5]">*</span>
+                      Last Name <span className="text-[#7FA6D4]">*</span>
                     </label>
                     <input
                       type="text"
@@ -207,7 +208,7 @@ export function ContactSection() {
                       value={formData.last_name}
                       onChange={handleChange}
                       placeholder="Summar"
-                      className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+                      className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
                     />
                   </div>
                 </div>
@@ -216,9 +217,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
                   >
-                    Email Address <span className="text-[#4FD1C5]">*</span>
+                    Email Address <span className="text-[#7FA6D4]">*</span>
                   </label>
                   <input
                     type="email"
@@ -228,7 +229,7 @@ export function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="ranasummar@example.com"
-                    className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+                    className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
                   />
                 </div>
 
@@ -236,9 +237,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
                   >
-                    Subject <span className="text-[#4FD1C5]">*</span>
+                    Subject <span className="text-[#7FA6D4]">*</span>
                   </label>
                   <input
                     type="text"
@@ -248,7 +249,7 @@ export function ContactSection() {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="AI Application Project Inquiry"
-                    className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm"
+                    className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm"
                   />
                 </div>
 
@@ -256,9 +257,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#AEB8D0] mb-2 font-body"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#CBD8E8] mb-2 font-body"
                   >
-                    Message <span className="text-[#4FD1C5]">*</span>
+                    Message <span className="text-[#7FA6D4]">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -268,7 +269,7 @@ export function ContactSection() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell me about your project, timeline, and requirements..."
-                    className="w-full bg-[#16203A] border border-[#4FD1C5]/20 rounded-xl px-4 py-3.5 text-[#F7F5F0] placeholder:text-[#AEB8D0]/40 focus:border-[#4FD1C5] focus:ring-2 focus:ring-[#4FD1C5]/25 focus:shadow-[0_0_15px_rgba(79,209,197,0.2)] focus:outline-none transition-all font-body text-sm resize-none"
+                    className="w-full bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl px-4 py-3.5 text-[#F8FAFC] placeholder:text-[#6B829E] focus:border-[#A5C8F0] focus:ring-2 focus:ring-[#A5C8F0]/20 focus:shadow-[0_0_16px_rgba(165,200,240,0.16)] focus:outline-none transition-all font-body text-sm resize-none"
                   />
                 </div>
 
@@ -276,10 +277,10 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full btn-primary-luxury py-4 px-6 rounded-full font-body font-semibold text-base text-[#1B2745] shadow-[0_0_24px_rgba(79,209,197,0.3)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full btn-primary-luxury py-4 px-6 rounded-full font-body font-semibold text-base text-[#050E1B] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
-                    <span className="w-5 h-5 border-2 border-[#1B2745] border-t-transparent rounded-full animate-spin" />
+                    <span className="w-5 h-5 border-2 border-[#050E1B] border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <>
                       <span>Send Message</span>

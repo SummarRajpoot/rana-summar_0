@@ -16,11 +16,7 @@ function StatCard({ stat, index, prefersReducedMotion }: StatCardProps) {
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
-    if (prefersReducedMotion) {
-      setDisplayValue(stat.value);
-      return;
-    }
+    if (!isInView || prefersReducedMotion) return;
 
     let startTime: number | null = null;
     let animationFrameId: number;
@@ -42,43 +38,45 @@ function StatCard({ stat, index, prefersReducedMotion }: StatCardProps) {
     return () => cancelAnimationFrame(animationFrameId);
   }, [isInView, stat.value, prefersReducedMotion]);
 
+  const shownValue = prefersReducedMotion && isInView ? stat.value : displayValue;
+
   return (
     <motion.div
       ref={cardRef}
       initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative rounded-3xl bg-gradient-to-br from-[#121212]/95 via-[#181818]/90 to-[#0e0e0e]/95 backdrop-blur-md border border-white/10 hover:border-accent/50 p-7 sm:p-8 shadow-xl hover:shadow-[0_20px_50px_rgba(201,162,39,0.18)] transition-all hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between"
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative rounded-3xl surface-card glass-card-interactive p-7 sm:p-8 shadow-xl overflow-hidden flex flex-col justify-between"
     >
-      {/* Golden Backlight Glow on Hover */}
+      {/* Subtle Glacial Ice Backlight on Hover */}
       <div
         aria-hidden="true"
-        className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500/10 via-accent/15 to-amber-500/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A5C8F0]/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
       />
 
       <div className="relative z-10">
         <div className="flex items-baseline gap-1 mb-3">
           {stat.prefix && (
-            <span className="text-2xl sm:text-3xl font-extrabold font-heading text-accent">
+            <span className="text-2xl sm:text-3xl font-extrabold font-heading text-[#7FA6D4]">
               {stat.prefix}
             </span>
           )}
-          <span className="text-4xl sm:text-5xl lg:text-6xl font-black font-heading tracking-tight bg-gradient-to-r from-amber-200 via-accent to-amber-400 bg-clip-text text-transparent tabular-nums">
-            {displayValue}
+          <span className="text-4xl sm:text-5xl lg:text-6xl font-black font-heading tracking-tight bg-gradient-to-r from-[#A5C8F0] via-[#CBE2FC] to-[#8BBCEB] bg-clip-text text-transparent tabular-nums">
+            {shownValue}
           </span>
           {stat.suffix && (
-            <span className="text-xl sm:text-2xl font-bold font-heading text-accent/80 ml-1">
+            <span className="text-xl sm:text-2xl font-bold font-heading text-[#A5C8F0]/85 ml-1">
               {stat.suffix}
             </span>
           )}
         </div>
 
-        <h3 className="text-base sm:text-lg font-bold font-heading text-white mb-2 leading-snug group-hover:text-amber-200 transition-colors">
+        <h3 className="text-base sm:text-lg font-bold font-heading text-[#F8FAFC] mb-2 leading-snug group-hover:text-[#CBE2FC] transition-colors">
           {stat.label}
         </h3>
 
-        <p className="text-xs sm:text-sm text-white/65 font-body leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#CBD8E8] font-body leading-relaxed">
           {stat.sub}
         </p>
       </div>
@@ -94,13 +92,11 @@ export function InNumbersSection() {
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-heading font-bold uppercase tracking-wider text-accent bg-accent/10 border border-accent/30 shadow-[0_0_8px_rgba(201,162,39,0.15)] mb-4">
-            IN NUMBERS
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading text-white tracking-tight mb-4">
+          <div className="eyebrow-label mb-4 justify-center">IN NUMBERS</div>
+          <h2 className="text-3xl sm:text-5xl font-bold font-heading text-[#F8FAFC] tracking-tight mb-4">
             My story, counted
           </h2>
-          <p className="text-white/70 font-body text-base sm:text-lg">
+          <p className="text-[#CBD8E8] font-body text-base sm:text-lg">
             Hard milestones distilled into numbers that define the turning points.
           </p>
         </div>

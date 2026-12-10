@@ -93,6 +93,7 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
   }, [phase]);
 
   useEffect(() => {
+    let rafId: number | null = null;
     try {
       const searchParams = new URLSearchParams(window.location.search);
       const forceIntro =
@@ -105,16 +106,23 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
           sessionStorage.setItem("introSeen", "true");
         } catch {}
         document.documentElement.classList.add("intro-seen");
-        setPhase("done");
-        unlockScroll();
-        return;
+        rafId = requestAnimationFrame(() => {
+          setPhase("done");
+          unlockScroll();
+        });
+        return () => {
+          if (rafId !== null) cancelAnimationFrame(rafId);
+        };
       }
 
       document.documentElement.classList.remove("intro-seen");
-      setBootstrapped(true);
+      rafId = requestAnimationFrame(() => setBootstrapped(true));
     } catch {
-      setBootstrapped(true);
+      rafId = requestAnimationFrame(() => setBootstrapped(true));
     }
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [unlockScroll]);
 
   // One master rAF timeline (~7.6s scene, then 0.9s iris wipe ≈ 8.5s)
@@ -206,7 +214,7 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
               inset: 0,
               zIndex: 99999,
               opacity: 1,
-              background: "linear-gradient(180deg, #1F2D52 0%, #16203A 100%)",
+              background: "linear-gradient(180deg, #0A1F3D 0%, #040B14 100%)",
             }}
             initial={false}
             animate={{
@@ -375,7 +383,7 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
                       cy="110"
                       r="105"
                       fill="none"
-                      stroke="#4FD1C5"
+                      stroke="#A5C8F0"
                       strokeWidth="1.5"
                       transform="rotate(-90 110 110)"
                     />
@@ -385,7 +393,7 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
                         cy="110"
                         r="92"
                         fill="none"
-                        stroke="rgba(79,209,197,0.45)"
+                        stroke="rgba(165,200,240,0.42)"
                         strokeWidth="1"
                         strokeDasharray="2 9"
                       />
@@ -395,7 +403,7 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
                       cy="110"
                       r="76"
                       fill="none"
-                      stroke="rgba(181,245,236,0.18)"
+                      stroke="rgba(203,226,252,0.18)"
                       strokeWidth="1"
                     />
                   </svg>

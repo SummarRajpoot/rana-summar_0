@@ -24,11 +24,7 @@ export function Counter({
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
-    if (!isInView) return;
-    if (prefersReducedMotion) {
-      setCount(value);
-      return;
-    }
+    if (!isInView || prefersReducedMotion) return;
 
     let startTime: number | null = null;
     let animFrame: number;
@@ -49,10 +45,12 @@ export function Counter({
     return () => cancelAnimationFrame(animFrame);
   }, [isInView, value, duration, prefersReducedMotion]);
 
+  const shownCount = prefersReducedMotion && isInView ? value : count;
+
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
       {prefix}
-      {count}
+      {shownCount}
       {suffix}
     </span>
   );

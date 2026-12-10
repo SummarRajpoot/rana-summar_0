@@ -25,17 +25,7 @@ export function TypewriterEyebrow({
   const shouldStart = start && ready;
 
   useEffect(() => {
-    if (!shouldStart) {
-      setDisplayedText("");
-      return;
-    }
-
-    if (prefersReducedMotion) {
-      const timer = setTimeout(() => {
-        setDisplayedText(text);
-      }, 0);
-      return () => clearTimeout(timer);
-    }
+    if (!shouldStart || prefersReducedMotion) return;
 
     let timeoutId: NodeJS.Timeout;
     let currentIndex = 0;
@@ -59,10 +49,18 @@ export function TypewriterEyebrow({
     };
   }, [text, speed, delay, prefersReducedMotion, shouldStart]);
 
+  const shownText = !shouldStart ? "" : prefersReducedMotion ? text : displayedText;
+
   return (
-    <div className={`eyebrow-label ${className}`}>
-      <span>{displayedText}</span>
-      <span className="inline-block w-[2px] h-[0.9em] bg-[#4FD1C5] animate-pulse ml-0.5 align-middle" />
+    <div
+      className={`inline-flex items-center gap-2.5 rounded-full bg-[rgba(11,24,43,0.72)] backdrop-blur-md border border-[rgba(154,194,240,0.16)] shadow-[inset_0_1px_0_rgba(214,233,255,0.09),0_8px_24px_-8px_rgba(2,8,18,0.68)] px-4 py-1.5 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#CBE2FC] ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="w-1.5 h-1.5 rounded-full bg-[#A5C8F0] shadow-[0_0_10px_rgba(165,200,240,0.75)] shrink-0"
+      />
+      <span>{shownText}</span>
+      <span className="inline-block w-[2px] h-[0.9em] bg-[#A5C8F0] animate-pulse ml-0.5 align-middle" />
     </div>
   );
 }
