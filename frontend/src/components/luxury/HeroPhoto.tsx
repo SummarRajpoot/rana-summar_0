@@ -89,11 +89,11 @@ export function HeroPhoto() {
             className="will-change-transform w-full h-full relative"
           >
             <Image
-              src="/images/WhatsApp Image 2026-05-17 at 12.38.50 AM.jpg"
+              src="/images/mine.png"
               alt="Rana Summar — Full-Stack AI Developer"
               fill
               className="object-cover"
-              style={{ objectPosition: "center 24%" }}
+              style={{ objectPosition: "center 30%" }}
               priority
               sizes="(max-width: 768px) 320px, 380px"
             />

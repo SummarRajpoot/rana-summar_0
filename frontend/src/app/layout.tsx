@@ -12,7 +12,7 @@ const GOOGLE_FONTS_HREF =
   "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap";
 
 const SITE_URL = "https://ranasummar.vercel.app";
-const heroImageUrl = "/images/WhatsApp%20Image%202026-05-17%20at%2012.38.50%20AM.jpg";
+const heroImageUrl = "/images/mine.png";
 
 const seoDescription =
   "Rana Summar (M. Summar Usman Nasir) — Software Engineer & Full-Stack AI Developer specializing in autonomous AI agents, LLM architectures, Next.js, and FastAPI. Building production-grade intelligent systems.";
