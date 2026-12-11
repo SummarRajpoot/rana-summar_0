@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   title: "Rana Summar | Software Engineer & AI Systems Developer",
   description: seoDescription,
   applicationName: "Rana Summar",
+  appleWebApp: {
+    title: "Rana Summar",
+    capable: true,
+    statusBarStyle: "black-translucent",
+  },
   keywords: [
     "Rana Summar",
     "M. Summar Usman Nasir",
@@ -50,18 +55,18 @@ export const metadata: Metadata = {
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
     shortcut: "/favicon.png",
-    apple: "/apple-touch-icon.png",
+    apple: "/apple-icon.png",
   },
   openGraph: {
     title: "Rana Summar | Software Engineer & AI Systems Developer",
     description: seoDescription,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: "Rana Summar",
     images: [
       {
         url: heroImageUrl,
-        width: 720,
-        height: 1520,
+        width: 1122,
+        height: 1402,
         alt: "Rana Summar — Software Engineer & AI Developer",
       },
     ],
@@ -85,17 +90,23 @@ export const metadata: Metadata = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
   name: "Rana Summar",
-  alternateName: ["M. Summar Usman Nasir", "Summar Rajpoot", "Rana Summar Rajpoot"],
-  url: SITE_URL,
+  alternateName: ["Rana Summar Portfolio", "M. Summar Usman Nasir", "Summar Rajpoot", "Rana Summar Rajpoot"],
+  url: `${SITE_URL}/`,
+  inLanguage: "en-US",
+  publisher: {
+    "@id": `${SITE_URL}/#person`,
+  },
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: "Rana Summar",
   alternateName: ["M. Summar Usman Nasir", "Summar Rajpoot", "Rana Summar Rajpoot", "ranasummar"],
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   image: `${SITE_URL}${heroImageUrl.replace(/%20/g, " ")}`,
   jobTitle: "Software Engineer & AI Developer",
   description:
@@ -141,6 +152,14 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-[#040B14] text-[#F8FAFC] relative selection:bg-[#A5C8F0]/25 selection:text-[#CBE2FC]">
         <script
@@ -154,14 +173,6 @@ export default function RootLayout({
           <AmbientBackground />
           <CustomCursor />
           <FilmGrain />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-          />
           {children}
           <AIChatBot />
         </IntroGate>

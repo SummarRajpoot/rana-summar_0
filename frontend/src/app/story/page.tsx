@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "My Story | Rana Summar",
+    siteName: "Rana Summar",
     description:
       "A soldier's son who grew up between classrooms and farm fields, switched from textile to IT, and found his way to UAF through a 600m race.",
     url: "https://ranasummar.vercel.app/story",

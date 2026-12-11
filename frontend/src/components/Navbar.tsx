@@ -126,11 +126,10 @@ export function Navbar() {
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className={`will-change-transform fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b transition-colors duration-300 ${
-          isScrolled
-            ? "bg-[#040B14]/86 border-[rgba(165,200,240,0.14)] shadow-[0_14px_38px_-14px_rgba(2,8,18,0.88)]"
-            : "bg-[#040B14]/65 border-[rgba(165,200,240,0.08)]"
-        }`}
+        className={`will-change-transform fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b transition-colors duration-300 ${isScrolled
+          ? "bg-[#040B14]/86 border-[rgba(165,200,240,0.14)] shadow-[0_14px_38px_-14px_rgba(2,8,18,0.88)]"
+          : "bg-[#040B14]/65 border-[rgba(165,200,240,0.08)]"
+          }`}
       >
         <div className="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
           {/* Minimalist Brand Wordmark */}
@@ -140,7 +139,6 @@ export function Navbar() {
             aria-label="Rana Summar - Home"
           >
             Rana Summar
-            <span className="text-[#A5C8F0] drop-shadow-[0_0_8px_rgba(165,200,240,0.65)]">.</span>
           </Link>
 
           {/* Center Minimal Navigation + Glass More Dropdown */}
@@ -154,9 +152,8 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3.5 py-1.5 rounded-full text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
-                    isActive ? "text-[#F8FAFC]" : "text-[#8A9FB8] hover:text-[#F8FAFC]"
-                  }`}
+                  className={`relative px-3.5 py-1.5 rounded-full text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-200 ${isActive ? "text-[#F8FAFC]" : "text-[#8A9FB8] hover:text-[#F8FAFC]"
+                    }`}
                 >
                   {isActive && (
                     <motion.span
@@ -177,17 +174,15 @@ export function Navbar() {
                 aria-expanded={isMoreOpen}
                 aria-haspopup="menu"
                 onClick={() => setIsMoreOpen((prev) => !prev)}
-                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${
-                  isMoreActive || isMoreOpen
-                    ? "text-[#F8FAFC] bg-white/[0.06] border border-[#A5C8F0]/30"
-                    : "text-[#8A9FB8] hover:text-[#F8FAFC] border border-transparent"
-                }`}
+                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${isMoreActive || isMoreOpen
+                  ? "text-[#F8FAFC] bg-white/[0.06] border border-[#A5C8F0]/30"
+                  : "text-[#8A9FB8] hover:text-[#F8FAFC] border border-transparent"
+                  }`}
               >
                 <span>More</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#7FA6D4] transition-transform duration-200 ${
-                    isMoreOpen ? "rotate-180" : ""
-                  }`}
+                  className={`w-3.5 h-3.5 text-[#7FA6D4] transition-transform duration-200 ${isMoreOpen ? "rotate-180" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -210,11 +205,10 @@ export function Navbar() {
                           role="menuitem"
                           href={item.href}
                           onClick={() => setIsMoreOpen(false)}
-                          className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-[13px] font-medium transition-colors ${
-                            active
-                              ? "bg-[#A5C8F0]/15 text-[#F8FAFC] border border-[#A5C8F0]/30"
-                              : "text-[#CBD8E8] hover:text-[#F8FAFC] hover:bg-white/[0.06]"
-                          }`}
+                          className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-[13px] font-medium transition-colors ${active
+                            ? "bg-[#A5C8F0]/15 text-[#F8FAFC] border border-[#A5C8F0]/30"
+                            : "text-[#CBD8E8] hover:text-[#F8FAFC] hover:bg-white/[0.06]"
+                            }`}
                         >
                           <span>{item.name}</span>
                           {active && (
@@ -289,9 +283,8 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`font-heading text-xl font-medium transition-colors ${
-                        isActive ? "text-[#A5C8F0]" : "text-[#F8FAFC] hover:text-[#CBE2FC]"
-                      }`}
+                      className={`font-heading text-xl font-medium transition-colors ${isActive ? "text-[#A5C8F0]" : "text-[#F8FAFC] hover:text-[#CBE2FC]"
+                        }`}
                     >
                       {link.name}
                     </Link>
