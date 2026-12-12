@@ -114,8 +114,12 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
+      const isSearchCrawler =
+        /Googlebot|Google-InspectionTool|AdsBot-Google|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|facebookexternalhit|Twitterbot|LinkedInBot/i.test(
+          navigator.userAgent || ""
+        );
 
-      if (!forceIntro && (hasSeen || prefersReduced)) {
+      if (!forceIntro && (hasSeen || prefersReduced || isSearchCrawler)) {
         try {
           sessionStorage.setItem("introSeen", "true");
         } catch {}
