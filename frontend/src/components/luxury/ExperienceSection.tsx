@@ -3,13 +3,27 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { BrandIcon } from "@/components/icons/BrandIcon";
+import { VelocityOrbit3D } from "@/components/three-d/VelocityOrbit3D";
 
 export function ExperienceSection() {
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   return (
     <section id="experience" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-[1160px] mx-auto">
+      {/* Subtle Studio Cobalt Ambient Halo Framing Experience */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 72% 56% at 50% 48%, rgba(30, 75, 133, 0.18) 0%, rgba(23, 62, 115, 0.08) 54%, transparent 82%)",
+        }}
+      />
+
+      {/* Bespoke 3D Holographic Telemetry Gyroscope & Floating Prisms Backdrop */}
+      <VelocityOrbit3D />
+
+      <div className="max-w-[1160px] mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3">Career History</div>

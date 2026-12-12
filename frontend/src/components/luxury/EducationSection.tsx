@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
 import { BrandIcon } from "@/components/icons/BrandIcon";
+import { ChronosHelix3D } from "@/components/three-d/ChronosHelix3D";
 
 const educationItems = [
   {
@@ -49,7 +50,20 @@ export function EducationSection() {
 
   return (
     <section id="education" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-[1160px] mx-auto">
+      {/* Subtle Studio Cobalt Ambient Halo Behind Education */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 54% at 50% 45%, rgba(30, 75, 133, 0.18) 0%, rgba(23, 62, 115, 0.08) 52%, transparent 82%)",
+        }}
+      />
+
+      {/* Bespoke 3D Ascending Knowledge Helix Backdrop */}
+      <ChronosHelix3D />
+
+      <div className="max-w-[1160px] mx-auto relative z-10">
         {/* Eyebrow & Section Heading */}
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3">Qualifications</div>
@@ -69,6 +83,22 @@ export function EducationSection() {
               style={{ scaleY, transformOrigin: "top" }}
               className="will-change-transform absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#7FA6D4] via-[#A5C8F0] to-[#CBE2FC] hidden sm:block shadow-[0_0_12px_rgba(165,200,240,0.4)]"
             />
+          )}
+
+          {/* Smooth GPU-Animated Traveling Glacial Light Pulse along Timeline Spine */}
+          {!prefersReducedMotion && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-6 md:left-1/2 top-0 bottom-0 w-4 -translate-x-1/2 overflow-hidden hidden sm:block z-10"
+            >
+              <motion.div
+                animate={{ y: ["-18%", "100%"] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+                className="will-change-transform w-full h-full flex justify-center items-start"
+              >
+                <span className="w-[3px] h-24 rounded-full bg-gradient-to-b from-transparent via-[#E6F2FF] to-transparent shadow-[0_0_14px_rgba(165,200,240,0.85)] opacity-85" />
+              </motion.div>
+            </div>
           )}
 
           <div className="space-y-12 sm:space-y-16">

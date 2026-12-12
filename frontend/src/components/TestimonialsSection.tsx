@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Star, Send } from "lucide-react";
+import { ResonanceWave3D } from "@/components/three-d/ResonanceWave3D";
 
 const MAX_NAME_LENGTH = 60;
 const MAX_ROLE_LENGTH = 80;
@@ -28,11 +29,10 @@ function StarRating({ rating }: { rating: number }) {
       {Array.from({ length: 5 }, (_, i) => (
         <Star
           key={i}
-          className={`w-4 h-4 ${
-            i < clamped
-              ? "text-[#A5C8F0] fill-[#A5C8F0]"
-              : "text-[#8A9FB8]/30 fill-none"
-          }`}
+          className={`w-4 h-4 ${i < clamped
+            ? "text-[#A5C8F0] fill-[#A5C8F0]"
+            : "text-[#8A9FB8]/30 fill-none"
+            }`}
           aria-hidden="true"
         />
       ))}
@@ -75,6 +75,7 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prefersReducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     return () => {
@@ -211,10 +212,25 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
   const submitDisabled = isSubmitting || isCooldown;
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="surface-card rounded-[24px] p-7 sm:p-10 shadow-[0_20px_50px_rgba(2,8,18,0.68)]"
-    >
+    <div className="relative p-[1px] rounded-[25px] overflow-hidden bg-[rgba(154,194,240,0.16)] shadow-[0_20px_50px_rgba(2,8,18,0.68)]">
+      {/* Subtle Animated Glacial Ice-Blue Conic Specular Border Sheen */}
+      {!prefersReducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+          style={{
+            background:
+              "conic-gradient(from 0deg, transparent 0deg, rgba(165, 200, 240, 0.22) 38deg, rgba(230, 242, 255, 0.72) 66deg, rgba(165, 200, 240, 0.24) 94deg, transparent 142deg, transparent 220deg, rgba(139, 188, 235, 0.42) 256deg, transparent 310deg, transparent 360deg)",
+          }}
+          className="will-change-transform pointer-events-none absolute -inset-[45%] rounded-full opacity-75"
+        />
+      )}
+
+      <form
+        onSubmit={handleSubmit}
+        className="relative z-10 rounded-[24px] bg-[#0B182B]/94 backdrop-blur-md p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(214,233,255,0.1)]"
+      >
       <div className="eyebrow-label text-xs mb-2">Feedback</div>
       <h3 className="text-[#F8FAFC] font-bold font-heading text-2xl sm:text-3xl mb-1.5">
         Leave a Testimonial
@@ -268,7 +284,7 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
               Rating
             </label>
             <div
-              className="flex items-center gap-1.5 py-2.5 px-3.5 bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] rounded-xl w-fit"
+              className="flex items-center gap-1.5 py-2.5 px-3.5 bg-[#071221]/85 border border-[rgba(154,194,240,0.15)] focus-within:border-[#A5C8F0]/55 rounded-xl w-fit transition-colors"
               role="radiogroup"
               aria-label="Rating out of 5"
             >
@@ -279,11 +295,11 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
                   onClick={() => setRating(star)}
                   onMouseEnter={() => setHoverRating(star)}
                   onMouseLeave={() => setHoverRating(0)}
-                  className="p-1 text-[#A5C8F0] transition-transform hover:scale-120 focus:outline-none cursor-pointer"
+                  className="p-1 text-[#A5C8F0] transition-all duration-200 hover:scale-120 hover:drop-shadow-[0_0_8px_rgba(165,200,240,0.55)] focus:outline-none cursor-pointer"
                   aria-label={`${star} star${star > 1 ? "s" : ""}`}
                 >
                   <Star
-                    className={`w-5 h-5 ${
+                    className={`w-5 h-5 transition-colors duration-200 ${
                       (hoverRating || rating) >= star
                         ? "text-[#A5C8F0] fill-[#A5C8F0]"
                         : "text-[#8A9FB8]/30 fill-none"
@@ -399,7 +415,8 @@ function TestimonialForm({ onSuccess }: TestimonialFormProps) {
           </button>
         </div>
       </div>
-    </form>
+      </form>
+    </div>
   );
 }
 
@@ -477,7 +494,20 @@ export function TestimonialsSection() {
 
   return (
     <section id="testimonials" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-[1160px] mx-auto">
+      {/* Studio Cobalt Ambient Halo Framing Testimonials */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 72% 58% at 50% 48%, rgba(30, 75, 133, 0.16) 0%, rgba(23, 62, 115, 0.08) 54%, transparent 82%)",
+        }}
+      />
+
+      {/* Bespoke 3D Fluid Silk Resonance Waves & Luminous Aurora Backdrop */}
+      <ResonanceWave3D />
+
+      <div className="max-w-[1160px] mx-auto relative z-10">
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3 justify-center">What People Say</div>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F8FAFC] tracking-tight mb-4">

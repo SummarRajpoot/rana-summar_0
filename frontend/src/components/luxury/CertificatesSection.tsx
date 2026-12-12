@@ -2,10 +2,11 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X, ExternalLink, Download, ShieldCheck, Award, Copy, Check, Eye } from "lucide-react";
 import { BrandIcon } from "@/components/icons/BrandIcon";
 import { Counter } from "@/components/motion/Counter";
+import { CredentialVault3D } from "@/components/three-d/CredentialVault3D";
 import { Certificate, certificatesData } from "@/data/certificates";
 
 export type { Certificate };
@@ -14,6 +15,7 @@ export function CertificatesSection() {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion() ?? false;
 
   const copyToClipboard = (id: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -49,7 +51,20 @@ export function CertificatesSection() {
 
   return (
     <section id="certificates" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-[1160px] mx-auto">
+      {/* Studio Cobalt Ambient Halo Behind Credentials */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 56% at 50% 45%, rgba(30, 75, 133, 0.16) 0%, rgba(23, 62, 115, 0.07) 54%, transparent 82%)",
+        }}
+      />
+
+      {/* Bespoke 3D Holographic Vault Shields & Laser Verification Backdrop */}
+      <CredentialVault3D />
+
+      <div className="max-w-[1160px] mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3 justify-center">Credentials</div>
@@ -85,7 +100,13 @@ export function CertificatesSection() {
                 >
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A5C8F0]/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-[20px]"
+                    className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#CBE2FC]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-[20px] shadow-[0_0_12px_rgba(165,200,240,0.5)]"
+                  />
+
+                  {/* GPU Diagonal Holographic Glass Sheen on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#E6F2FF]/12 to-transparent group-hover:translate-x-[380%] transition-transform duration-1000 ease-out z-20"
                   />
 
                   <div>
@@ -197,7 +218,20 @@ export function CertificatesSection() {
         </div>
 
         {/* ── VERIFICATION STATS BLOCK ────────────────────────── */}
-        <div className="surface-card rounded-[24px] p-8 sm:p-12 shadow-[0_16px_50px_rgba(2,8,18,0.6)]">
+        <div className="surface-card rounded-[24px] p-8 sm:p-12 shadow-[0_16px_50px_rgba(2,8,18,0.6)] relative overflow-hidden">
+          {/* Subtle Animated Glowing Hairline Accent along Top Border */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A5C8F0]/35 to-transparent overflow-hidden"
+          >
+            {!prefersReducedMotion && (
+              <motion.div
+                animate={{ x: ["-40%", "140%"] }}
+                transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.5 }}
+                className="will-change-transform w-1/3 h-full bg-gradient-to-r from-transparent via-[#E6F2FF]/90 to-transparent shadow-[0_0_12px_rgba(203,226,252,0.8)]"
+              />
+            )}
+          </div>
           <div className="text-center max-w-xl mx-auto mb-10">
             <div className="flex items-center justify-center gap-2 text-[#7FA6D4] mb-2">
               <ShieldCheck className="w-5 h-5 text-[#7FA6D4]" />
