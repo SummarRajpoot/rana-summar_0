@@ -16,7 +16,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from database import close_client, get_testimonials_collection
+from database import close_client, get_subscribers_collection, get_testimonials_collection
 from profanity_filter import contains_profanity
 
 load_dotenv()
@@ -34,6 +34,7 @@ app = FastAPI(title="Rana Summar API", lifespan=lifespan)
 
 # ── CORS Configuration ────────────────────────────────────────────────────────
 default_origins = [
+    "https://ranasummar.vercel.app",
     "https://rana-summar-0.vercel.app",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
@@ -60,26 +61,43 @@ app.add_middleware(
 # ── In-Memory Rate Limiting for Submissions ───────────────────────────────────
 # Max 2 submissions per IP per hour (3600 seconds)
 _ip_submission_history = defaultdict(list)
+_ip_subscribe_history = defaultdict(list)
 RATE_LIMIT_WINDOW_SECONDS = 3600  # 1 hour
 RATE_LIMIT_MAX_REQUESTS = 2
+SUBSCRIBE_RATE_LIMIT_MAX = 5
+
+
+def _enforce_rate_limit(history_map: dict, client_ip: str, max_requests: int, detail: str) -> None:
+    now = time.time()
+    history_map[client_ip] = [
+        t for t in history_map[client_ip] if now - t < RATE_LIMIT_WINDOW_SECONDS
+    ]
+    if len(history_map[client_ip]) >= max_requests:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=detail,
+        )
+    history_map[client_ip].append(now)
 
 
 def check_rate_limit(request: Request) -> None:
     client_ip = request.client.host if request.client else "unknown"
-    now = time.time()
+    _enforce_rate_limit(
+        _ip_submission_history,
+        client_ip,
+        RATE_LIMIT_MAX_REQUESTS,
+        "Too many submissions. You can submit up to 2 reviews per hour.",
+    )
 
-    # Clean old records outside the 1-hour window
-    _ip_submission_history[client_ip] = [
-        t for t in _ip_submission_history[client_ip] if now - t < RATE_LIMIT_WINDOW_SECONDS
-    ]
 
-    if len(_ip_submission_history[client_ip]) >= RATE_LIMIT_MAX_REQUESTS:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Too many submissions. You can submit up to 2 reviews per hour.",
-        )
-
-    _ip_submission_history[client_ip].append(now)
+def check_subscribe_rate_limit(request: Request) -> None:
+    client_ip = request.client.host if request.client else "unknown"
+    _enforce_rate_limit(
+        _ip_subscribe_history,
+        client_ip,
+        SUBSCRIBE_RATE_LIMIT_MAX,
+        "Too many subscription attempts. Please try again later.",
+    )
 
 
 # ── Validation & Sanitization Helpers ─────────────────────────────────────────
@@ -154,6 +172,11 @@ class ContactCreate(BaseModel):
     email: str = Field(..., min_length=1, max_length=120)
     subject: str = Field(..., min_length=1, max_length=150)
     message: str = Field(..., min_length=1, max_length=2000)
+
+
+class SubscriberCreate(BaseModel):
+    email: str = Field(..., min_length=5, max_length=160)
+    website: Optional[str] = Field(None, max_length=100)  # Honeypot field
 
 
 # ── Admin Auth Dependency ─────────────────────────────────────────────────────
@@ -557,6 +580,109 @@ async def submit_contact(payload: ContactCreate):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to send email: {str(e)}",
         )
+
+
+# ── Email Subscription Endpoint ───────────────────────────────────────────────
+EMAIL_REGEX = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
+
+
+@app.post("/subscribe", status_code=status.HTTP_200_OK)
+async def subscribe_newsletter(payload: SubscriberCreate, request: Request):
+    # 1. Honeypot guard: silently accept spam bots without storing/sending
+    if payload.website and payload.website.strip():
+        return {
+            "success": True,
+            "already_subscribed": False,
+            "message": "Subscribed successfully.",
+        }
+
+    # 2. Rate limit per IP
+    check_subscribe_rate_limit(request)
+
+    # 3. Validate & sanitize email
+    if contains_html_or_script(payload.email):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid email address.",
+        )
+
+    clean_email = sanitize_text(payload.email).lower()
+    if not clean_email or not EMAIL_REGEX.match(clean_email):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please enter a valid email address.",
+        )
+
+    collection = get_subscribers_collection()
+    gmail_address = os.getenv("GMAIL_ADDRESS")
+    gmail_app_password = os.getenv("GMAIL_APP_PASSWORD")
+    saved_to_db = False
+
+    if collection is not None:
+        try:
+            existing = await collection.find_one({"email": clean_email})
+            if existing:
+                return {
+                    "success": True,
+                    "already_subscribed": True,
+                    "message": "You are already subscribed to updates.",
+                }
+
+            await collection.insert_one(
+                {
+                    "email": clean_email,
+                    "source": "footer_newsletter",
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                }
+            )
+            saved_to_db = True
+        except Exception as e:
+            if not gmail_address or not gmail_app_password:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail=f"Database error: {str(e)}",
+                )
+
+    # Send optional Gmail notification alert to site owner
+    sent_email = False
+    if gmail_address and gmail_app_password:
+        try:
+            msg = MIMEMultipart()
+            msg["From"] = gmail_address
+            msg["To"] = gmail_address
+            msg["Reply-To"] = clean_email
+            msg["Subject"] = f"[Website Subscriber] {clean_email}"
+
+            body = (
+                f"New Email Subscription on Portfolio Website\n\n"
+                f"Subscriber Email: {clean_email}\n"
+                f"Subscribed At: {datetime.now(timezone.utc).isoformat()}\n"
+            )
+            msg.attach(MIMEText(body, "plain", "utf-8"))
+
+            with smtplib.SMTP("smtp.gmail.com", 587, timeout=12) as server:
+                server.starttls()
+                server.login(gmail_address, gmail_app_password)
+                server.send_message(msg)
+            sent_email = True
+        except Exception:
+            if not saved_to_db:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Subscription could not be processed right now. Please try again.",
+                )
+
+    if not saved_to_db and not sent_email:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Subscription storage and email service are not configured.",
+        )
+
+    return {
+        "success": True,
+        "already_subscribed": False,
+        "message": "Subscribed successfully. Welcome aboard!",
+    }
 
 
 if __name__ == "__main__":

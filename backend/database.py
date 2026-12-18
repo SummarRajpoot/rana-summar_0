@@ -61,6 +61,10 @@ def get_feedback_collection():
     return get_collection("feedback")
 
 
+def get_subscribers_collection():
+    return get_collection("subscribers")
+
+
 def close_client():
     global _client
     if _client is not None:
