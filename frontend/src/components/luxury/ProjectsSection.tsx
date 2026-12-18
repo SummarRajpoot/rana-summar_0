@@ -6,6 +6,8 @@ import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Globe } from "lucide-react";
 import { BrandIcon } from "@/components/icons/BrandIcon";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { QuantumLattice3D } from "@/components/three-d/QuantumLattice3D";
 
 interface ProjectItem {
   id: string;
@@ -106,19 +108,27 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
         style={{
           scale: prefersReducedMotion ? 1 : scale,
         }}
-        className="surface-card rounded-[24px] border border-[rgba(154,194,240,0.16)] overflow-hidden shadow-[0_20px_60px_rgba(2,8,18,0.75)] backdrop-blur-md transition-all duration-300 hover:border-[rgba(175,212,250,0.34)] hover:shadow-[0_24px_70px_rgba(148,194,242,0.16)] relative group"
       >
+        <TiltCard
+          maxTilt={2.6}
+          glareOpacity={0.14}
+          className="surface-card rounded-[24px] border border-[rgba(154,194,240,0.16)] overflow-hidden shadow-[0_20px_60px_rgba(2,8,18,0.75)] transition-all duration-300 hover:border-[rgba(175,212,250,0.34)] hover:shadow-[0_24px_70px_rgba(148,194,242,0.18)] relative group"
+        >
         {/* Subtle Luxury Top Specular Highlight */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A5C8F0]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
         />
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-7 lg:p-9 items-center">
-          {/* Project Screenshot / Media Area in a luxury browser frame */}
+        <div
+          style={prefersReducedMotion ? undefined : { transformStyle: "preserve-3d" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-7 lg:p-9 items-center"
+        >
+          {/* Project Screenshot / Media Area in a luxury 3D elevated browser frame */}
           <div
             data-cursor="view"
             onClick={() => targetUrl && window.open(targetUrl, "_blank")}
-            className="lg:col-span-7 relative group cursor-pointer"
+            style={prefersReducedMotion ? undefined : { transform: "translateZ(22px)" }}
+            className="lg:col-span-7 relative group cursor-pointer transition-transform duration-300"
           >
             <div className="relative rounded-2xl overflow-hidden border border-[rgba(154,194,240,0.16)] bg-[#06101F]/90 shadow-[0_12px_40px_rgba(0,0,0,0.55)] group-hover:border-[rgba(175,212,250,0.34)] group-hover:shadow-[0_16px_50px_rgba(148,194,242,0.16)] transition-all duration-500">
               {/* Browser window header bar */}
@@ -251,6 +261,7 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
             </div>
           </div>
         </div>
+        </TiltCard>
       </motion.div>
     </div>
   );
@@ -258,8 +269,11 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-24 px-6 relative">
-      <div className="max-w-[1160px] mx-auto">
+    <section id="projects" className="py-24 px-6 relative overflow-x-clip">
+      {/* Bespoke 3D Isometric Cube Lattice & Telemetry Backdrop */}
+      <QuantumLattice3D />
+
+      <div className="max-w-[1160px] mx-auto relative z-10">
         <div className="text-center mb-16">
           <div className="eyebrow-label mb-3 justify-center">Featured Work</div>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#F8FAFC] tracking-tight">

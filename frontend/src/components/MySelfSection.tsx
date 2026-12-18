@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { BookOpen, ArrowRight } from "lucide-react";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { TiltCard } from "@/components/motion/TiltCard";
 
 export function MySelfSection() {
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -15,8 +16,12 @@ export function MySelfSection() {
       className="py-24 sm:py-32 px-6 relative overflow-hidden"
     >
       <div className="max-w-[1160px] mx-auto">
-        {/* Midnight Navy Frosted Glass Card with GPU Aurora */}
-        <div className="surface-card relative rounded-[28px] p-8 sm:p-14 md:p-20 overflow-hidden text-center">
+        {/* Midnight Navy Frosted Glass Card with 3D Perspective Depth */}
+        <TiltCard
+          maxTilt={3}
+          glareOpacity={0.14}
+          className="surface-card relative rounded-[28px] p-8 sm:p-14 md:p-20 overflow-hidden text-center"
+        >
           {/* Top specular rim hairline */}
           <div
             aria-hidden="true"
@@ -66,11 +71,11 @@ export function MySelfSection() {
                     prefersReducedMotion
                       ? { duration: 0 }
                       : {
-                          type: "spring",
-                          stiffness: 260,
-                          damping: 20,
-                          delay: i * 0.05,
-                        }
+                        type: "spring",
+                        stiffness: 260,
+                        damping: 20,
+                        delay: i * 0.05,
+                      }
                   }
                   className="will-change-transform inline-block font-heading italic accent-shimmer drop-shadow-[0_4px_22px_rgba(165,200,240,0.3)]"
                 >
@@ -110,7 +115,7 @@ export function MySelfSection() {
               </Link>
             </Magnetic>
           </div>
-        </div>
+        </TiltCard>
       </div>
     </section>
   );

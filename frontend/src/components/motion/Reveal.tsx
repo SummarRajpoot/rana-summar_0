@@ -14,7 +14,7 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.72,
+  duration = 0.7,
   yOffset = 24,
   className = "",
 }: RevealProps) {
@@ -26,8 +26,8 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: yOffset, rotateX: 5, transformPerspective: 960 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 960 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
         duration,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getGlowSprites, stampGlow } from "./glowSprite";
 
 interface Vec3 {
   x: number;
@@ -50,6 +51,7 @@ export function ChronosHelix3D({ className = "" }: { className?: string }) {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const sprites = getGlowSprites();
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -103,7 +105,7 @@ export function ChronosHelix3D({ className = "" }: { className?: string }) {
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       isMobile = width < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -177,34 +179,10 @@ export function ChronosHelix3D({ className = "" }: { className?: string }) {
       const pitchOffset = 0.14 + mouseY * 0.09;
       const twistPhase = elapsed * 0.28;
 
-      // 1. Soft Studio Cobalt Flank Washes on empty left & right margins
-      const leftGlow = ctx.createRadialGradient(
-        width * 0.14,
-        height * 0.42,
-        10,
-        width * 0.14,
-        height * 0.42,
-        width * (isMobile ? 0.55 : 0.36)
-      );
-      leftGlow.addColorStop(0, "rgba(30, 75, 133, 0.2)");
-      leftGlow.addColorStop(0.55, "rgba(23, 62, 115, 0.08)");
-      leftGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = leftGlow;
-      ctx.fillRect(0, 0, width, height);
-
-      const rightGlow = ctx.createRadialGradient(
-        width * 0.86,
-        height * 0.58,
-        10,
-        width * 0.86,
-        height * 0.58,
-        width * (isMobile ? 0.55 : 0.36)
-      );
-      rightGlow.addColorStop(0, "rgba(30, 75, 133, 0.2)");
-      rightGlow.addColorStop(0.55, "rgba(23, 62, 115, 0.08)");
-      rightGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = rightGlow;
-      ctx.fillRect(0, 0, width, height);
+      // 1. Soft Studio Cobalt Flank Washes on empty left & right margins (cached sprite)
+      const glowRadius = width * (isMobile ? 0.55 : 0.36);
+      stampGlow(ctx, sprites.cobalt, width * 0.14, height * 0.42, glowRadius, 0.24);
+      stampGlow(ctx, sprites.cobalt, width * 0.86, height * 0.58, glowRadius, 0.24);
 
       // 2. Floating Tilted Depth Rings
       for (const ring of rings) {
@@ -308,19 +286,14 @@ export function ChronosHelix3D({ className = "" }: { className?: string }) {
 
           if (k === 0) {
             const haloR = isMobile ? 8 : 11;
-            const orbGlow = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, haloR);
-            orbGlow.addColorStop(
-              0,
-              pkt.iceWhite
-                ? `rgba(230, 242, 255, ${0.95 * falloff})`
-                : `rgba(165, 200, 240, ${0.88 * falloff})`
+            stampGlow(
+              ctx,
+              pkt.iceWhite ? sprites.iceWhite : sprites.iceBlue,
+              p.sx,
+              p.sy,
+              haloR,
+              0.92 * falloff
             );
-            orbGlow.addColorStop(0.45, `rgba(139, 188, 235, ${0.32 * falloff})`);
-            orbGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
-            ctx.fillStyle = orbGlow;
-            ctx.beginPath();
-            ctx.arc(p.sx, p.sy, haloR, 0, Math.PI * 2);
-            ctx.fill();
           } else {
             ctx.fillStyle = pkt.iceWhite
               ? `rgba(230, 242, 255, ${0.42 * falloff})`

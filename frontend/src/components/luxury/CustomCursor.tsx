@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useIntro } from "@/components/IntroGate";
 
@@ -9,6 +9,8 @@ export function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
   const [cursorType, setCursorType] = useState<"default" | "hover" | "view" | "drag">("default");
   const [isPointerDevice, setIsPointerDevice] = useState(false);
+  const isVisibleRef = useRef(false);
+  const cursorTypeRef = useRef<"default" | "hover" | "view" | "drag">("default");
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -26,7 +28,10 @@ export function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
 
       const target = e.target as HTMLElement | null;
       if (!target) return;
@@ -35,22 +40,20 @@ export function CustomCursor() {
       const dragEl = target.closest('[data-cursor="drag"]');
       const interactiveEl = target.closest('a, button, input, textarea, select, [role="button"]');
 
-      if (viewEl) {
-        setCursorType("view");
-      } else if (dragEl) {
-        setCursorType("drag");
-      } else if (interactiveEl) {
-        setCursorType("hover");
-      } else {
-        setCursorType("default");
+      const nextType = viewEl ? "view" : dragEl ? "drag" : interactiveEl ? "hover" : "default";
+      if (nextType !== cursorTypeRef.current) {
+        cursorTypeRef.current = nextType;
+        setCursorType(nextType);
       }
     };
 
     const handleMouseLeave = () => {
+      isVisibleRef.current = false;
       setIsVisible(false);
     };
 
     const handleMouseEnter = () => {
+      isVisibleRef.current = true;
       setIsVisible(true);
     };
 
@@ -64,7 +67,7 @@ export function CustomCursor() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, [isVisible, mouseX, mouseY]);
+  }, [mouseX, mouseY]);
 
   if (!isPointerDevice) return null;
 

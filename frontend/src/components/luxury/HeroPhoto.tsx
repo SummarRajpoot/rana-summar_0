@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useIntro } from "@/components/IntroGate";
@@ -9,33 +9,64 @@ import { BrandIcon } from "@/components/icons/BrandIcon";
 export function HeroPhoto() {
   const { ready } = useIntro();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 35, hovered: false });
+  const frameRef = useRef<HTMLDivElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
   const prefersReducedMotion = useReducedMotion() ?? false;
   const live = ready && !prefersReducedMotion;
 
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !containerRef.current) return;
+    if (prefersReducedMotion || !containerRef.current || !frameRef.current) return;
     if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
       return;
     }
 
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const container = containerRef.current;
+      const frame = frameRef.current;
+      if (!container || !frame) return;
 
-    const rotateX = ((centerY - y) / centerY) * 8;
-    const rotateY = ((x - centerX) / centerX) * 8;
-    const glareX = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    const glareY = Math.max(0, Math.min(100, (y / rect.height) * 100));
+      const rect = container.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
 
-    setTilt({ rotateX, rotateY, glareX, glareY, hovered: true });
+      const centerX = rect.width * 0.5;
+      const centerY = rect.height * 0.5;
+
+      const rotateX = ((centerY - y) / centerY) * 8;
+      const rotateY = ((x - centerX) / centerX) * 8;
+      const glareX = Math.max(0, Math.min(100, (x / rect.width) * 100));
+      const glareY = Math.max(0, Math.min(100, (y / rect.height) * 100));
+
+      frame.style.transition = "transform 0.12s cubic-bezier(0.22, 1, 0.36, 1)";
+      frame.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(0)`;
+
+      if (glareRef.current) {
+        glareRef.current.style.opacity = "1";
+        glareRef.current.style.background = `radial-gradient(240px circle at ${glareX.toFixed(1)}% ${glareY.toFixed(1)}%, rgba(230, 242, 255, 0.22), rgba(165, 200, 240, 0.08) 40%, transparent 72%)`;
+      }
+    });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 35, hovered: false });
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (frameRef.current) {
+      frameRef.current.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+      frameRef.current.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0)";
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = "0";
+    }
   };
 
   return (
@@ -143,14 +174,12 @@ export function HeroPhoto() {
         className="will-change-transform relative"
       >
         <div
+          ref={frameRef}
           style={{
             transformStyle: "preserve-3d",
             transform: prefersReducedMotion
               ? undefined
-              : `perspective(1200px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-            transition: tilt.hovered
-              ? "transform 0.12s cubic-bezier(0.22, 1, 0.36, 1)"
-              : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+              : "perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0)",
           }}
           className="will-change-transform relative w-[288px] sm:w-[330px] md:w-[350px] lg:w-[384px] aspect-[4/5]"
         >
@@ -205,11 +234,9 @@ export function HeroPhoto() {
 
               {/* Interactive 3D Cursor Specular Reflection Glare */}
               <div
+                ref={glareRef}
                 aria-hidden="true"
-                style={{
-                  opacity: tilt.hovered && !prefersReducedMotion ? 1 : 0,
-                  background: `radial-gradient(240px circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(230, 242, 255, 0.22), rgba(165, 200, 240, 0.08) 40%, transparent 72%)`,
-                }}
+                style={{ opacity: 0 }}
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300 mix-blend-screen"
               />
 

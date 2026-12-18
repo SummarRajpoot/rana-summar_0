@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getGlowSprites, stampGlow } from "./glowSprite";
 
 interface Vec3 {
   x: number;
@@ -43,6 +44,7 @@ export function ResonanceWave3D({ className = "" }: { className?: string }) {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const sprites = getGlowSprites();
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -114,7 +116,7 @@ export function ResonanceWave3D({ className = "" }: { className?: string }) {
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       isMobile = width < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -182,34 +184,10 @@ export function ResonanceWave3D({ className = "" }: { className?: string }) {
       // 1. Volumetric Studio Cobalt Aurora Clouds (slow breathing & gentle sway)
       const swayL = Math.sin(elapsed * 0.45) * 0.03;
       const swayR = Math.cos(elapsed * 0.38) * 0.03;
+      const auroraR = width * (isMobile ? 0.58 : 0.38);
 
-      const auroraLeft = ctx.createRadialGradient(
-        width * (0.14 + swayL),
-        height * 0.38,
-        14,
-        width * (0.14 + swayL),
-        height * 0.38,
-        width * (isMobile ? 0.58 : 0.38)
-      );
-      auroraLeft.addColorStop(0, "rgba(30, 75, 133, 0.24)");
-      auroraLeft.addColorStop(0.5, "rgba(23, 62, 115, 0.1)");
-      auroraLeft.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = auroraLeft;
-      ctx.fillRect(0, 0, width, height);
-
-      const auroraRight = ctx.createRadialGradient(
-        width * (0.86 + swayR),
-        height * 0.62,
-        14,
-        width * (0.86 + swayR),
-        height * 0.62,
-        width * (isMobile ? 0.58 : 0.38)
-      );
-      auroraRight.addColorStop(0, "rgba(30, 75, 133, 0.24)");
-      auroraRight.addColorStop(0.5, "rgba(23, 62, 115, 0.1)");
-      auroraRight.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = auroraRight;
-      ctx.fillRect(0, 0, width, height);
+      stampGlow(ctx, sprites.cobalt, width * (0.14 + swayL), height * 0.38, auroraR, 0.28);
+      stampGlow(ctx, sprites.cobalt, width * (0.86 + swayR), height * 0.62, auroraR, 0.28);
 
       // 2. Fluid 3D Silk Resonance Wave Ribbons & Crest Particle Mesh
       const ribbonCount = isMobile ? 5 : 8;
@@ -338,19 +316,14 @@ export function ResonanceWave3D({ className = "" }: { className?: string }) {
 
           if (k === 0) {
             const haloR = isMobile ? 7.5 : 10.5;
-            const g = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, haloR);
-            g.addColorStop(
-              0,
-              arc.iceWhite
-                ? `rgba(230, 242, 255, ${0.95 * clarity})`
-                : `rgba(165, 200, 240, ${0.88 * clarity})`
+            stampGlow(
+              ctx,
+              arc.iceWhite ? sprites.iceWhite : sprites.iceBlue,
+              p.sx,
+              p.sy,
+              haloR,
+              0.92 * clarity
             );
-            g.addColorStop(0.5, `rgba(139, 188, 235, ${0.3 * clarity})`);
-            g.addColorStop(1, "rgba(4, 11, 20, 0)");
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(p.sx, p.sy, haloR, 0, Math.PI * 2);
-            ctx.fill();
           } else {
             ctx.fillStyle = arc.iceWhite
               ? `rgba(230, 242, 255, ${0.42 * falloff})`

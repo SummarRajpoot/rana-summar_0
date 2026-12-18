@@ -13,12 +13,12 @@ export function SmoothScroll() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.145,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.8,
+      wheelMultiplier: 1.08,
+      touchMultiplier: 1.6,
     });
     lenisRef.current = lenis;
 

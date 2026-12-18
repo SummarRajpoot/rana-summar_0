@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getGlowSprites, stampGlow } from "./glowSprite";
 
 interface Vec3 {
   x: number;
@@ -85,6 +86,7 @@ export function VelocityOrbit3D({ className = "" }: { className?: string }) {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const sprites = getGlowSprites();
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -173,7 +175,7 @@ export function VelocityOrbit3D({ className = "" }: { className?: string }) {
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       isMobile = width < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -259,34 +261,10 @@ export function VelocityOrbit3D({ className = "" }: { className?: string }) {
       const yawOffset = mouseX * 0.14;
       const pitchOffset = 0.08 + mouseY * 0.08;
 
-      // 1. Soft Studio Cobalt Volumetric Wing Washes
-      const wingLeft = ctx.createRadialGradient(
-        width * 0.1,
-        height * 0.45,
-        12,
-        width * 0.1,
-        height * 0.45,
-        width * (isMobile ? 0.55 : 0.34)
-      );
-      wingLeft.addColorStop(0, "rgba(30, 75, 133, 0.22)");
-      wingLeft.addColorStop(0.55, "rgba(23, 62, 115, 0.09)");
-      wingLeft.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = wingLeft;
-      ctx.fillRect(0, 0, width, height);
-
-      const wingRight = ctx.createRadialGradient(
-        width * 0.9,
-        height * 0.52,
-        12,
-        width * 0.9,
-        height * 0.52,
-        width * (isMobile ? 0.55 : 0.34)
-      );
-      wingRight.addColorStop(0, "rgba(30, 75, 133, 0.22)");
-      wingRight.addColorStop(0.55, "rgba(23, 62, 115, 0.09)");
-      wingRight.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = wingRight;
-      ctx.fillRect(0, 0, width, height);
+      // 1. Soft Studio Cobalt Volumetric Wing Washes (cached sprite)
+      const wingR = width * (isMobile ? 0.55 : 0.34);
+      stampGlow(ctx, sprites.cobalt, width * 0.1, height * 0.45, wingR, 0.26);
+      stampGlow(ctx, sprites.cobalt, width * 0.9, height * 0.52, wingR, 0.26);
 
       // 2. Curved Synaptic Energy Bridges & Traveling Sparks
       for (const br of bridges) {
@@ -328,19 +306,14 @@ export function VelocityOrbit3D({ className = "" }: { className?: string }) {
         );
         const clarity = flankClarityFactor(sp.sx);
         const rHalo = isMobile ? 7 : 10;
-        const g = ctx.createRadialGradient(sp.sx, sp.sy, 0, sp.sx, sp.sy, rHalo);
-        g.addColorStop(
-          0,
-          br.iceWhite
-            ? `rgba(230, 242, 255, ${0.9 * clarity})`
-            : `rgba(165, 200, 240, ${0.85 * clarity})`
+        stampGlow(
+          ctx,
+          br.iceWhite ? sprites.iceWhite : sprites.iceBlue,
+          sp.sx,
+          sp.sy,
+          rHalo,
+          0.9 * clarity
         );
-        g.addColorStop(0.5, `rgba(139, 188, 235, ${0.28 * clarity})`);
-        g.addColorStop(1, "rgba(4, 11, 20, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(sp.sx, sp.sy, rHalo, 0, Math.PI * 2);
-        ctx.fill();
       }
 
       // 3. Counter-Rotating 3D Tilted Orbital Rings & Comet Pulses
@@ -377,14 +350,7 @@ export function VelocityOrbit3D({ className = "" }: { className?: string }) {
 
           if (k === 0) {
             const cR = isMobile ? 8 : 11;
-            const cGrad = ctx.createRadialGradient(pt.sx, pt.sy, 0, pt.sx, pt.sy, cR);
-            cGrad.addColorStop(0, `rgba(230, 242, 255, ${0.95 * clarity})`);
-            cGrad.addColorStop(0.45, `rgba(165, 200, 240, ${0.42 * clarity})`);
-            cGrad.addColorStop(1, "rgba(4, 11, 20, 0)");
-            ctx.fillStyle = cGrad;
-            ctx.beginPath();
-            ctx.arc(pt.sx, pt.sy, cR, 0, Math.PI * 2);
-            ctx.fill();
+            stampGlow(ctx, sprites.iceWhite, pt.sx, pt.sy, cR, 0.95 * clarity);
           } else {
             ctx.fillStyle = `rgba(165, 200, 240, ${0.42 * falloff})`;
             ctx.beginPath();
@@ -447,20 +413,7 @@ export function VelocityOrbit3D({ className = "" }: { className?: string }) {
         // Soft internal Cobalt facet halo
         const coreR = prism.scale * scaleX * 0.55;
         if (coreR > 4) {
-          const coreGlow = ctx.createRadialGradient(
-            centerProj.sx,
-            centerProj.sy,
-            0,
-            centerProj.sx,
-            centerProj.sy,
-            coreR
-          );
-          coreGlow.addColorStop(0, `rgba(30, 75, 133, ${0.22 * clarity * depthA})`);
-          coreGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
-          ctx.fillStyle = coreGlow;
-          ctx.beginPath();
-          ctx.arc(centerProj.sx, centerProj.sy, coreR, 0, Math.PI * 2);
-          ctx.fill();
+          stampGlow(ctx, sprites.cobalt, centerProj.sx, centerProj.sy, coreR, 0.28 * clarity * depthA);
         }
 
         // Crisp crystalline wireframe edges

@@ -60,7 +60,6 @@
 html {
   background-color: var(--bg);
   color: var(--ink);
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -109,9 +108,9 @@ body {
 /* Luxury Frosted Glass Surface & Card Utilities */
 .surface-card,
 .glass-surface {
-  background: rgba(11, 24, 43, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(11, 24, 43, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(154, 194, 240, 0.16);
   box-shadow:
     inset 0 1px 0 rgba(214, 233, 255, 0.09),
@@ -136,9 +135,9 @@ body {
 }
 
 .panel-block {
-  background-color: rgba(11, 24, 43, 0.76);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(11, 24, 43, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(154, 194, 240, 0.16);
   box-shadow: inset 0 1px 0 rgba(214, 233, 255, 0.09);
 }

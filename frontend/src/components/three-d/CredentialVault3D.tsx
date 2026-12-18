@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getGlowSprites, stampGlow } from "./glowSprite";
 
 interface Vec3 {
   x: number;
@@ -77,6 +78,7 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const sprites = getGlowSprites();
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -89,6 +91,7 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
     let rafId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
+    let cachedCenterVignette: CanvasGradient | null = null;
 
     let targetMouseX = 0;
     let targetMouseY = 0;
@@ -165,10 +168,22 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       isMobile = width < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const centerSoft = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.5,
+        width * 0.08,
+        width * 0.5,
+        height * 0.5,
+        width * 0.42
+      );
+      centerSoft.addColorStop(0, "rgba(4, 11, 20, 0.36)");
+      centerSoft.addColorStop(0.7, "rgba(4, 11, 20, 0.14)");
+      centerSoft.addColorStop(1, "rgba(4, 11, 20, 0)");
+      cachedCenterVignette = centerSoft;
       buildScene();
     };
 
@@ -225,34 +240,10 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
       const scanProgress = prefersReducedMotion ? 0.35 : (elapsed * 0.155) % 1;
       const scanScreenY = height * (0.08 + scanProgress * 0.84);
 
-      // 1. Studio Cobalt Vault Wing Halos
-      const leftHalo = ctx.createRadialGradient(
-        width * 0.12,
-        height * 0.45,
-        12,
-        width * 0.12,
-        height * 0.45,
-        width * (isMobile ? 0.52 : 0.35)
-      );
-      leftHalo.addColorStop(0, "rgba(30, 75, 133, 0.24)");
-      leftHalo.addColorStop(0.55, "rgba(23, 62, 115, 0.09)");
-      leftHalo.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = leftHalo;
-      ctx.fillRect(0, 0, width, height);
-
-      const rightHalo = ctx.createRadialGradient(
-        width * 0.88,
-        height * 0.52,
-        12,
-        width * 0.88,
-        height * 0.52,
-        width * (isMobile ? 0.52 : 0.35)
-      );
-      rightHalo.addColorStop(0, "rgba(30, 75, 133, 0.24)");
-      rightHalo.addColorStop(0.55, "rgba(23, 62, 115, 0.09)");
-      rightHalo.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = rightHalo;
-      ctx.fillRect(0, 0, width, height);
+      // 1. Studio Cobalt Vault Wing Halos (cached sprite)
+      const haloWingR = width * (isMobile ? 0.52 : 0.35);
+      stampGlow(ctx, sprites.cobalt, width * 0.12, height * 0.45, haloWingR, 0.28);
+      stampGlow(ctx, sprites.cobalt, width * 0.88, height * 0.52, haloWingR, 0.28);
 
       // 2. Twin 3D Rotating Hexagonal Vault Shields
       for (const shield of shields) {
@@ -321,23 +312,7 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
 
             if (scanBoost > 0.15) {
               const haloR = 7 + scanBoost * 6;
-              const nodeGlow = ctx.createRadialGradient(
-                pt.sx,
-                pt.sy,
-                0,
-                pt.sx,
-                pt.sy,
-                haloR
-              );
-              nodeGlow.addColorStop(
-                0,
-                `rgba(230, 242, 255, ${(0.7 + scanBoost * 0.3) * clarity})`
-              );
-              nodeGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
-              ctx.fillStyle = nodeGlow;
-              ctx.beginPath();
-              ctx.arc(pt.sx, pt.sy, haloR, 0, Math.PI * 2);
-              ctx.fill();
+              stampGlow(ctx, sprites.iceWhite, pt.sx, pt.sy, haloR, (0.7 + scanBoost * 0.3) * clarity);
             }
 
             ctx.fillStyle = `rgba(203, 226, 252, ${(0.52 + scanBoost * 0.45) * clarity * depthA})`;
@@ -451,20 +426,11 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
         ctx.fillRect(0, scanScreenY - 0.75, width, 1.5);
       }
 
-      // Subtle Center Readability Attenuation Vignette
-      const centerSoft = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.5,
-        width * 0.08,
-        width * 0.5,
-        height * 0.5,
-        width * 0.42
-      );
-      centerSoft.addColorStop(0, "rgba(4, 11, 20, 0.36)");
-      centerSoft.addColorStop(0.7, "rgba(4, 11, 20, 0.14)");
-      centerSoft.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = centerSoft;
-      ctx.fillRect(0, 0, width, height);
+      // Subtle Center Readability Attenuation Vignette (cached on resize)
+      if (cachedCenterVignette) {
+        ctx.fillStyle = cachedCenterVignette;
+        ctx.fillRect(0, 0, width, height);
+      }
     };
 
     const tick = (now: number) => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { getGlowSprites, stampGlow } from "./glowSprite";
 
 interface Node3D {
   x: number;
@@ -42,6 +43,7 @@ export function NeuralCore3D({ className = "" }: NeuralCore3DProps) {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const sprites = getGlowSprites();
 
     let width = 0;
     let height = 0;
@@ -120,7 +122,7 @@ export function NeuralCore3D({ className = "" }: NeuralCore3DProps) {
       const rect = container.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const nextMobile = width < 768;
 
       canvas.width = Math.round(width * dpr);
@@ -182,22 +184,8 @@ export function NeuralCore3D({ className = "" }: NeuralCore3DProps) {
         projected[i] = { sx, sy, depth: depthNorm, alpha };
       }
 
-      // Draw soft radial atmosphere inside core
-      const coreGlow = ctx.createRadialGradient(
-        centerX,
-        centerY,
-        0,
-        centerX,
-        centerY,
-        sphereRadius * 1.15
-      );
-      coreGlow.addColorStop(0, "rgba(30, 75, 133, 0.22)");
-      coreGlow.addColorStop(0.55, "rgba(10, 31, 61, 0.10)");
-      coreGlow.addColorStop(1, "rgba(4, 11, 20, 0)");
-      ctx.fillStyle = coreGlow;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, sphereRadius * 1.15, 0, Math.PI * 2);
-      ctx.fill();
+      // Draw soft radial atmosphere inside core using cached sprite
+      stampGlow(ctx, sprites.cobalt, centerX, centerY, sphereRadius * 1.15, 0.28);
 
       // Draw synaptic edges
       ctx.lineWidth = 0.9;
