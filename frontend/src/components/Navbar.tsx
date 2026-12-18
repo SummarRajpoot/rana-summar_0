@@ -28,36 +28,60 @@ export function Navbar() {
   const { phase } = useIntro();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [activeSection, setActiveSection] = useState("");
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const lastScrollYRef = useRef(0);
+  const isScrolledRef = useRef(false);
+  const isVisibleRef = useRef(true);
   const moreRef = useRef<HTMLDivElement>(null);
 
-  // Scroll detection: subtle glass depth after 40px, hide on scroll down, reveal on scroll up
+  // Scroll detection via ref + RAF (zero per-pixel React re-renders or listener churn)
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+
+    const updateOnScroll = () => {
+      rafId = 0;
       const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 40);
+      const nextScrolled = currentScrollY > 40;
+      if (nextScrolled !== isScrolledRef.current) {
+        isScrolledRef.current = nextScrolled;
+        setIsScrolled(nextScrolled);
+      }
 
       if (currentScrollY > 150) {
-        if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 10) {
+        const delta = currentScrollY - lastScrollYRef.current;
+        if (delta > 12 && isVisibleRef.current) {
+          isVisibleRef.current = false;
           setIsVisible(false);
           setIsMoreOpen(false);
-        } else if (lastScrollY - currentScrollY > 10) {
+        } else if (delta < -12 && !isVisibleRef.current) {
+          isVisibleRef.current = true;
           setIsVisible(true);
         }
       } else {
-        setIsVisible(true);
-        setActiveSection("");
+        if (!isVisibleRef.current) {
+          isVisibleRef.current = true;
+          setIsVisible(true);
+        }
+        setActiveSection((prev) => (prev === "" ? prev : ""));
       }
 
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateOnScroll);
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   // Active section observer
   useEffect(() => {
@@ -126,7 +150,7 @@ export function Navbar() {
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className={`will-change-transform fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b transition-colors duration-300 ${isScrolled
+        className={`will-change-transform fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${isScrolled
           ? "bg-[#040B14]/86 border-[rgba(165,200,240,0.14)] shadow-[0_14px_38px_-14px_rgba(2,8,18,0.88)]"
           : "bg-[#040B14]/65 border-[rgba(165,200,240,0.08)]"
           }`}

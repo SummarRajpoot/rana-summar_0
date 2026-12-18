@@ -168,7 +168,7 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       isMobile = width < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -435,7 +435,9 @@ export function CredentialVault3D({ className = "" }: { className?: string }) {
 
     const tick = (now: number) => {
       if (!isVisible) return;
-      drawFrame(now);
+      if (now - lastTime >= 28) {
+        drawFrame(now);
+      }
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(tick);
       }

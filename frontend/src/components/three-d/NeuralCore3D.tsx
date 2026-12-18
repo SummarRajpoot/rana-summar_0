@@ -122,7 +122,7 @@ export function NeuralCore3D({ className = "" }: NeuralCore3DProps) {
       const rect = container.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.35);
       const nextMobile = width < 768;
 
       canvas.width = Math.round(width * dpr);
@@ -269,6 +269,10 @@ export function NeuralCore3D({ className = "" }: NeuralCore3DProps) {
     const tick = (now: number) => {
       if (!isVisible || document.hidden) {
         rafId = 0;
+        return;
+      }
+      if (now - lastTime < 22) {
+        rafId = requestAnimationFrame(tick);
         return;
       }
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));

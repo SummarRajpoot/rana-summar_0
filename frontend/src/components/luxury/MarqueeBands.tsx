@@ -66,6 +66,7 @@ export function TechMarquee() {
       className="w-full bg-[#06101F]/90 border-y border-[rgba(165,200,240,0.12)] py-5 overflow-hidden relative select-none"
       style={{
         isolation: "isolate",
+        contain: "layout style paint",
         maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
         WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
       }}
@@ -93,7 +94,7 @@ export function LargeWordsMarquee() {
   return (
     <div
       className="w-full bg-[#06101F]/90 border-y border-[rgba(165,200,240,0.12)] py-6 sm:py-8 overflow-hidden relative select-none my-12"
-      style={{ isolation: "isolate" }}
+      style={{ isolation: "isolate", contain: "layout style paint" }}
     >
       <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-[#06101F] to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-[#06101F] to-transparent z-10 pointer-events-none" />

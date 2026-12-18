@@ -1,53 +1,38 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Lenis from "lenis";
+import { useEffect } from "react";
 import { useIntro } from "@/components/IntroGate";
 
+/**
+ * Hardware-composited smooth anchor scrolling without intercepting wheel/touch
+ * events on a continuous JS requestAnimationFrame loop.
+ */
 export function SmoothScroll() {
   const { ready } = useIntro();
-  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    if (!ready) return;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      lerp: 0.145,
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1.08,
-      touchMultiplier: 1.6,
-    });
-    lenisRef.current = lenis;
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const hash = target.getAttribute("href");
+      if (!hash || hash === "#") return;
 
-    // Keep locked until the [ready] effect starts it cleanly after intro
-    lenis.stop();
+      const el = document.getElementById(hash.slice(1));
+      if (!el) return;
 
-    let animationFrameId = 0;
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
+      e.preventDefault();
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 76);
+      window.scrollTo({
+        top,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     };
 
-    animationFrameId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!lenisRef.current) return;
-    if (ready) {
-      lenisRef.current.start();
-    } else {
-      lenisRef.current.stop();
-    }
+    document.addEventListener("click", handleAnchorClick);
+    return () => document.removeEventListener("click", handleAnchorClick);
   }, [ready]);
 
   return null;

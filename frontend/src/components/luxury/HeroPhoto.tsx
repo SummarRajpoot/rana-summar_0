@@ -113,7 +113,7 @@ export function HeroPhoto() {
         >
           <motion.div
             animate={live ? { rotate: 360 } : undefined}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
             className="will-change-transform relative w-full h-full rounded-full border border-[#A5C8F0]/22 shadow-[0_0_24px_rgba(165,200,240,0.12)]"
           >
             {/* Glowing Orbiting Photon 1 */}
@@ -129,7 +129,7 @@ export function HeroPhoto() {
         >
           <motion.div
             animate={live ? { rotate: -360 } : undefined}
-            transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
             className="will-change-transform relative w-full h-full rounded-full border border-dashed border-[#CBE2FC]/16"
           >
             {/* Glowing Orbiting Photon 2 */}
@@ -198,24 +198,10 @@ export function HeroPhoto() {
           />
 
           {/* Glass Bezel Cushion */}
-          <div className="relative w-full h-full p-1.5 rounded-[29.5px] bg-[#06101F]/95 backdrop-blur-md">
+          <div className="relative w-full h-full p-1.5 rounded-[29.5px] bg-[#06101F]/98">
             {/* Inner Crisp Clipped Portrait */}
             <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#06101F] border border-[rgba(154,194,240,0.24)]">
-              <motion.div
-                animate={
-                  live
-                    ? {
-                      scale: [1, 1.028, 1],
-                    }
-                    : undefined
-                }
-                transition={{
-                  duration: 14,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="will-change-transform w-full h-full relative"
-              >
+              <div className="w-full h-full relative">
                 <Image
                   src="/images/mine.png"
                   alt="Rana Summar — Full-Stack AI Developer"
@@ -224,7 +210,7 @@ export function HeroPhoto() {
                   priority
                   sizes="(max-width: 640px) 288px, (max-width: 1024px) 350px, 384px"
                 />
-              </motion.div>
+              </div>
 
               {/* Subtle Cool Slate Studio Tint */}
               <div
@@ -298,7 +284,7 @@ export function HeroPhoto() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="will-change-transform flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,24,43,0.86)] border border-[rgba(165,200,240,0.34)] shadow-[inset_0_1px_0_rgba(230,242,255,0.2),0_12px_30px_rgba(2,8,18,0.78),0_0_20px_rgba(165,200,240,0.18)] backdrop-blur-md"
+            className="will-change-transform flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,24,43,0.92)] border border-[rgba(165,200,240,0.34)] shadow-[inset_0_1px_0_rgba(230,242,255,0.2),0_12px_30px_rgba(2,8,18,0.78),0_0_20px_rgba(165,200,240,0.18)]"
           >
             <BrandIcon name="Next.js" size={14} onDark />
             <span className="font-body text-xs font-medium text-[#F8FAFC]">Next.js</span>
@@ -324,7 +310,7 @@ export function HeroPhoto() {
               ease: "easeInOut",
               delay: 0.9,
             }}
-            className="will-change-transform flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,24,43,0.86)] border border-[rgba(165,200,240,0.34)] shadow-[inset_0_1px_0_rgba(230,242,255,0.2),0_12px_30px_rgba(2,8,18,0.78),0_0_20px_rgba(165,200,240,0.18)] backdrop-blur-md"
+            className="will-change-transform flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,24,43,0.92)] border border-[rgba(165,200,240,0.34)] shadow-[inset_0_1px_0_rgba(230,242,255,0.2),0_12px_30px_rgba(2,8,18,0.78),0_0_20px_rgba(165,200,240,0.18)]"
           >
             <BrandIcon name="LangGraph" size={14} onDark />
             <span className="font-body text-xs font-medium text-[#CBE2FC]">LangGraph</span>
@@ -350,7 +336,7 @@ export function HeroPhoto() {
               ease: "easeInOut",
               delay: 0.4,
             }}
-            className="will-change-transform flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,24,43,0.86)] border border-[rgba(165,200,240,0.34)] shadow-[inset_0_1px_0_rgba(230,242,255,0.2),0_12px_30px_rgba(2,8,18,0.78),0_0_20px_rgba(165,200,240,0.18)] backdrop-blur-md"
+            className="will-change-transform flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,24,43,0.92)] border border-[rgba(165,200,240,0.34)] shadow-[inset_0_1px_0_rgba(230,242,255,0.2),0_12px_30px_rgba(2,8,18,0.78),0_0_20px_rgba(165,200,240,0.18)]"
           >
             <BrandIcon name="FastAPI" size={14} />
             <span className="font-body text-xs font-medium text-[#F8FAFC]">FastAPI</span>

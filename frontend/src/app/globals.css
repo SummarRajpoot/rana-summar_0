@@ -108,9 +108,9 @@ body {
 /* Luxury Frosted Glass Surface & Card Utilities */
 .surface-card,
 .glass-surface {
-  background: rgba(11, 24, 43, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(11, 24, 43, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(154, 194, 240, 0.16);
   box-shadow:
     inset 0 1px 0 rgba(214, 233, 255, 0.09),
@@ -153,12 +153,10 @@ body {
 }
 
 .accent-shimmer {
-  background: linear-gradient(90deg, #A5C8F0 0%, #CBE2FC 45%, #8BBCEB 75%, #A5C8F0 100%);
-  background-size: 200% auto;
+  background: linear-gradient(95deg, #F8FAFC 0%, #CBE2FC 45%, #A5C8F0 85%, #8BBCEB 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shimmerAnim 5s linear infinite;
 }
 
 /* Conic gradient border animation */
@@ -190,14 +188,13 @@ body {
 }
 
 .btn-primary-luxury {
-  background: linear-gradient(90deg, #A4C8F7 0%, #C9E1FF 50%, #A4C8F7 100%);
-  background-size: 200% 100%;
+  background: linear-gradient(95deg, #A4C8F7 0%, #C9E1FF 52%, #A4C8F7 100%);
   color: #050E1B;
   font-weight: 600;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
     0 0 28px rgba(165, 200, 240, 0.28);
-  animation: primaryButtonGlow 6s ease infinite;
+  transition: transform 220ms var(--ease-entrance), box-shadow 220ms ease, filter 220ms ease;
 }
 
 .btn-primary-luxury:hover {

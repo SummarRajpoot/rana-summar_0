@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Clock,
@@ -61,11 +61,12 @@ export function AvailabilityCard({
   className = "",
 }: AvailabilityCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [pakistanTime, setPakistanTime] = useState<string>("");
+  const timeRef = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     const updateTime = () => {
+      if (!timeRef.current) return;
       try {
         const now = new Date();
         const formatted = now.toLocaleTimeString("en-US", {
@@ -75,10 +76,10 @@ export function AvailabilityCard({
           second: "2-digit",
           hour12: true,
         });
-        setPakistanTime(`${formatted} PKT`);
+        timeRef.current.textContent = `Now: ${formatted} PKT`;
       } catch {
         const now = new Date();
-        setPakistanTime(`${now.toLocaleTimeString("en-US", { hour12: true })} PKT`);
+        timeRef.current.textContent = `Now: ${now.toLocaleTimeString("en-US", { hour12: true })} PKT`;
       }
     };
 
@@ -167,12 +168,8 @@ export function AvailabilityCard({
                       Live local time:
                     </span>
                     <span className="font-mono text-[#A5C8F0] font-semibold tracking-wide flex items-center gap-1.5 bg-[#06101F]/90 px-2.5 py-1 rounded-full border border-[#A5C8F0]/25 shadow-[0_0_10px_rgba(165,200,240,0.14)]">
-                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#A5C8F0] animate-pulse" />
-                      {pakistanTime ? (
-                        <span>Now: {pakistanTime}</span>
-                      ) : (
-                        <span>Calculating PKT...</span>
-                      )}
+                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#A5C8F0]" />
+                      <span ref={timeRef}>Calculating PKT...</span>
                     </span>
                   </div>
                 )}
